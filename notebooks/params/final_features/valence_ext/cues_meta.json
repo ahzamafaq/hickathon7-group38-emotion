@@ -1,0 +1,87 @@
+{
+ "lists": {
+  "thanks": {
+   "sign": 1,
+   "regex_fr": "merci|remerci\\w*|gratitude|reconnaissant\\w*|sais gré|savons gré",
+   "regex_en": "thank\\w*|grateful\\w*|gratitude|appreciat\\w*|indebted"
+  },
+  "praise": {
+   "sign": 1,
+   "regex_fr": "félicit\\w*|hommage\\w*|honneur|honor\\w+|célébr\\w*|anniversaire\\w*|fi(?:er|ère|ers|ères)|fierté|plaisir|heureu\\w+|réjoui\\w*|bravo|excellen\\w+|remarquabl\\w*|salu(?:e|er|ons|ant)|bienvenue|admirabl\\w*|admiration|formidable\\w*|magnifique\\w*|succès|réussite\\w*|exemplaire\\w*|dévouement|courage\\w*|très bien|talent\\w*|qualité du travail|grande qualité",
+   "regex_en": "congratulat\\w*|commend\\w*|tribute\\w*|hono[u]?r(?:ed|s|ing)?|celebrat\\w*|anniversar\\w*|proud\\w*|pride|delight\\w*|pleasure|pleased|admir\\w*|outstanding|excellent|wonderful|remarkabl\\w*|magnificent|superb|dedicat\\w*|distinguished|hero\\w*|legacy|achievement\\w*|accomplish\\w*|award\\w*|commemorat\\w*|salute\\w*|best wishes|well done|exemplary|inspir\\w*|splendid|fantastic|brilliant"
+  },
+  "agree": {
+   "sign": 1,
+   "regex_fr": "je partage|nous partageons|d'accord|favorable\\w*|je soutiens|nous soutenons|soutiendr\\w*|approuv\\w*|je souscris|à juste titre|vous avez raison|a raison|constructi\\w+|consensus|consensuel\\w*|unanim\\w*|je me félicite|nous nous félicitons|avis favorable|sagesse",
+   "regex_en": "i agree|we agree|agree with|i support|we support|i welcome|we welcome|welcome the|hear, hear|rightly|absolutely right|quite right|entirely right|common ground|cross-party|bipartisan|constructive\\w*|consensus|look forward"
+  },
+  "hope": {
+   "sign": 1,
+   "regex_fr": "espoir\\w*|espér\\w*|optimis\\w*|opportunité\\w*|progrès|amélior\\w*|avancée\\w*|bénéfi\\w*|confiance|encourag\\w*|bonne nouvelle|prometteu\\w*|chance\\w*",
+   "regex_en": "hope\\w*|optimis\\w*|opportunit\\w*|progress|improv\\w*|success\\w*|benefit\\w*|better future|confiden\\w*|encourag\\w*|promising|good news|great news"
+  },
+  "outrage": {
+   "sign": -1,
+   "regex_fr": "honte\\w*|scandal\\w*|inacceptable\\w*|inadmissible\\w*|intolérable\\w*|mensong\\w*|menteu\\w*|mentez|mentir|hypocri\\w*|trahi\\w*|incompéten\\w*|chaos|fiasco|désastr\\w*|catastroph\\w*|absurd\\w*|ridicule\\w*|n'importe quoi|mépris\\w*|cyni\\w+|arrogan\\w*|irresponsab\\w*|démagog\\w*|provocation\\w*|caricatur\\w*|mauvaise foi|indigne\\w*|lamentable\\w*|déplor\\w*|insult\\w*|grotesque\\w*|mascarade|supercherie|imposture|malhonnêt\\w*|insupportable\\w*",
+   "regex_en": "shame\\w*|disgrace\\w*|scandal\\w*|outrag\\w*|appalling|unacceptable|hypocri\\w*|\\blie[sd]?\\b|lying|liar\\w*|mislead\\w*|misled|dishonest\\w*|betray\\w*|incompeten\\w*|chaos|chaotic|shambles|fiasco|disast\\w*|absurd\\w*|ridiculous|nonsense|contempt\\w*|cynical\\w*|deplor\\w*|irresponsibl\\w*|reckless\\w*|arrogan\\w*|disgust\\w*|pathetic|dreadful|terrible|appal\\w*|farce|insult\\w*|smear\\w*|cover-up|sleaze|corrupt\\w*"
+  },
+  "failure": {
+   "sign": -1,
+   "regex_fr": "échec\\w*|échou\\w*|crise\\w*|pire\\w*|grave\\w*|dégât\\w*|dommage\\w*|casse\\w*|effondr\\w*|gâchis|gaspill\\w*|négligen\\w*|souffr\\w*|victime\\w*|menace\\w*|danger\\w*|injust\\w*|inéquitable\\w*|néfaste\\w*|destruct\\w*|détrui\\w*|ruin\\w*|déclin\\w*|abandon\\w*|dégrad\\w*|recul\\w*|régression\\w*|précari\\w*|inquiét\\w*|colère",
+   "regex_en": "fail\\w*|broken|crisis|crises|worse|worst|wrong\\w*|damag\\w*|cuts?\\b|collaps\\w*|mess\\b|blunder\\w*|mismanag\\w*|neglect\\w*|waste\\w*|suffer\\w*|victim\\w*|threat\\w*|danger\\w*|unfair\\w*|injustice\\w*|harm\\w*|devastat\\w*|destroy\\w*|ruin\\w*|decline\\w*|abandon\\w*"
+  },
+  "accuse": {
+   "sign": -1,
+   "regex_fr": "accus\\w*|condamn\\w*|dénon\\w*|oppos\\w*|rejet\\w*|refus\\w*|protest\\w*|démission\\w*|excus\\w*|comment osez|comment pouvez|pourquoi refus\\w*|quand allez|osez\\w*|vous prétendez|prétend\\w*|contrairement à ce que|faux|c'est faux|rappel au règlement|ça suffit|taisez|calmez",
+   "regex_en": "accus\\w*|blame\\w*|condemn\\w*|denounc\\w*|oppos\\w*|reject\\w*|refus\\w*|protest\\w*|withdraw|apologi[sz]e|resign\\w*|will he admit|will she admit|when will|why has|why did|why is it|how can he|how can she|how dare|is it not the case|does he not|does she not"
+  },
+  "grief": {
+   "sign": -1,
+   "regex_fr": "mort\\w*|décès|décéd\\w*|tué\\w*|meurtr\\w*|drame\\w*|tragédie\\w*|tragique\\w*|condoléances|deuil|endeuill\\w*|funérailles|obsèques|attentat\\w*|terroris\\w*|massacre\\w*|génocide|guerre\\w*|violence\\w*|violent\\w*|viol\\b|viols\\b|cancer\\w*|suicide\\w*",
+   "regex_en": "died|death\\w*|dead|kill\\w*|murder\\w*|traged\\w*|tragic\\w*|condolence\\w*|grief|griev\\w*|mourn\\w*|funeral\\w*|bereave\\w*|terroris\\w*|massacre\\w*|genocide|war\\b|wars\\b|violence|violent\\w*|rape\\w*|abuse\\w*|cancer|suicide\\w*"
+  },
+  "stage_pos": {
+   "sign": 1,
+   "regex_fr": "applaudissements|très bien ?!|bravo ?!|\\(sourires|\\(rires",
+   "regex_en": "\\(applause|\\[applause|\\(laughter|\\[laughter|hear, hear"
+  },
+  "stage_neg": {
+   "sign": -1,
+   "regex_fr": "exclamations|protestations|huées|vives protestations|claquements de pupitres|brouhaha",
+   "regex_en": "\\(interruption|\\[interruption|order[.!]|order, order"
+  }
+ },
+ "match": "regex preceded by a non-letter (word-initial), on the lower-cased clean_text; density = matches / number of letter-run words",
+ "pos": {
+  "q": 0.01639344262295082,
+  "mu_sd": {
+   "FR": [
+    0.32857746159865414,
+    0.9260753559374346
+   ],
+   "EN": [
+    0.29228899629057786,
+    0.45243074558015545
+   ]
+  },
+  "clip": 5.0,
+  "support_FR": 0.2214681930839136,
+  "support_EN": 0.3836088967093334
+ },
+ "neg": {
+  "q": 0.013333333333333334,
+  "mu_sd": {
+   "FR": [
+    0.12878397706739636,
+    0.4467142030316135
+   ],
+   "EN": [
+    0.2320908429036953,
+    0.48190343353552917
+   ]
+  },
+  "clip": 5.0,
+  "support_FR": 0.1342124180552128,
+  "support_EN": 0.2791755630183578
+ }
+}

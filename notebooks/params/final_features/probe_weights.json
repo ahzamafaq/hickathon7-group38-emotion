@@ -1,0 +1,18 @@
+{
+ "source_file": "group38_F3_features_final.json",
+ "V": {
+  "P1:en_frame": 0.10474565400011769,
+  "P2:negation_scope+native_frame+ctx_valence": 0.0795571753548689,
+  "P3:questions+glove_lexV+length+nrcD": 0.14522232697870685,
+  "P4:pronouns+glove_pc6+nrcV_spread+glove_pc4+emotion_dyn+glove_pc2": -0.04029869726176445,
+  "B1:ext:V_L+ext:V_S+ext:V_C": 0.36716805182062323,
+  "S5:ext:V_L": -0.1562772759169807
+ },
+ "A": {
+  "P2:excl_transfer+confront+valence_extremes": 0.21671857105726422,
+  "P3:length+questions+ctx_arousal+exclam": 0.10605133995926062,
+  "P4:emotion_dyn+audience+glove_lexA+hedge_cert+pronouns": 0.0,
+  "B1:ext:A_P2split+ext:A_negV+ext:A_absV": 0.07334624367312938,
+  "S5:ext:A_P2split": 0.2105073723335693
+ }
+}

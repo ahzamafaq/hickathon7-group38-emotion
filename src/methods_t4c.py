@@ -156,12 +156,13 @@ def x_for_rows(df: pd.DataFrame, rescore_lex: dict | None = None) -> dict:
     return delta_means(df, raw, reproduction(df["clean_text"], langs, base))
 
 
-def score_with(df: pd.DataFrame, params: dict, rescore_lex: dict) -> dict:
-    """Score arbitrary rows: rescoring with ``rescore_lex``, reproduction with the T4a base lexicon."""
+def score_with(df: pd.DataFrame, params: dict, rescore_lex: dict, base_lex: dict | None = None) -> dict:
+    """Score arbitrary rows: rescoring with ``rescore_lex``, reproduction with ``base_lex`` (default: the T4a base
+    lexicon in ``$HK_OUT/params``; src/final_model.py passes the notebook's copy)."""
     langs = df["source"].map(tc.LANG)
     cleaned = tc.clean_for_scoring(df["clean_text"].fillna(""), df["source"], df["year"])
     raw = t4a.rescore(cleaned, langs, rescore_lex)
-    rep = reproduction(df["clean_text"], langs, t4a.load_lexicons())
+    rep = reproduction(df["clean_text"], langs, base_lex or t4a.load_lexicons())
     return finish(df, delta_means(df, raw, rep), params["kelley"], params.get("r_fill"))
 
 
