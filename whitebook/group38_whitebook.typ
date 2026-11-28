@@ -16,7 +16,7 @@
 #align(center)[
   #text(15pt, weight: "bold")[II. White Book: is politics really getting more emotional?] \
   #v(1pt)
-  #text(9.5pt)[Group 38 · Hi!ckathon \#7, AI & Democracy · #tbd[team names]]
+  #text(8.5pt)[Group 38 · Hi!ckathon \#7 · Ahzam Afaq, Georgi Atanasov, Charlélie Carer, Safaa Nidabdellah, Nurhan Adnan Sarper]
 ]
 #line(length: 100%, stroke: 0.5pt)
 

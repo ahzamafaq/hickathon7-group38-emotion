@@ -21,7 +21,7 @@
   #text(12.6pt, weight: "bold", hyphenate: false)[Is the rise of emotion in parliaments real, and does the measure mean the same everywhere?] \
   #v(0pt)
   #text(8.5pt)[Group 38 · Hi!ckathon \#7, AI & Democracy · ENSTA, 27-30 Nov 2026] \
-  #text(8.5pt)[#tbd[team names and affiliations]]
+  #text(8.5pt)[Ahzam Afaq, Georgi Atanasov, Charlélie Carer, Safaa Nidabdellah, Nurhan Adnan Sarper]
   #v(-3pt)
   #line(length: 100%, stroke: 0.5pt)
 ]

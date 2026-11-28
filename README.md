@@ -1,7 +1,7 @@
 # Hi!ckathon #7, Group 38
 
 Our project for the Hi! PARIS Hi!ckathon #7, **AI & Democracy: from parliamentary speeches to democratic insights**
-(ENSTA, 27-30 November 2026), group 38. Team: TBD: team names.
+(ENSTA, 27-30 November 2026), group 38. Team: Ahzam Afaq, Georgi Atanasov, Charlélie Carer, Safaa Nidabdellah, Nurhan Adnan Sarper.
 
 - Task 1: a valence and arousal score for every parliamentary speech, with no labels and no pre-trained model. The
   organisers grade it with Lin's concordance correlation (CCC), which rewards the right level and spread as well as
