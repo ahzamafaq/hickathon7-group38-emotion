@@ -10,8 +10,8 @@ Our project for the Hi! PARIS Hi!ckathon #7, **AI & Democracy: from parliamentar
   each score of our own (text students trained from scratch on our own score, hand-written cue lists), every one made
   independent of what was already measured. Each kept piece is weighted by its measured correlation. Our final model
   (upload F4) reaches a CCC of 0.60 for valence and 0.70 for arousal on the interim leaderboard (predicted 0.597 and
-  0.692 before the upload; F3 had 0.57 and 0.68), against 0.27 and 0.13 for the plain lexicon mean, with 19 uploads
-  per target. The weights are tuned on the interim leaderboard, and the final ranking uses another subset of the test
+  0.692 before the upload; F3 had 0.57 and 0.68), against 0.27 and 0.13 for the plain lexicon mean, with 20 valence and
+  19 arousal uploads. The weights are tuned on the interim leaderboard, and the final ranking uses another subset of the test
   rows, so part of the gain may not carry over. The provided `glove_mean_*` columns are mean GloVe vectors computed by
   the organisers; we use them as given and run no pre-trained model ourselves. One more shape we had measured, a score
   from external word lists, is left out because the licence of those lexicons does not allow us to redistribute them.

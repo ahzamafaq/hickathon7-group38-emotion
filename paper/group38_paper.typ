@@ -185,7 +185,7 @@ attribute it to ChatGPT. "LLM-style language" ("unwavering", "testament", "foste
 tributes; no excess in the Assemblée or Sénat. Not proof of LLM-written speech: people now also say these words.
 
 *Limits.* (1) No labels: the scores are unvalidated against human ratings (gold set on hold). F4 is tuned on the
-interim board (19 uploads per target; the final ranking uses another subset); it passes every gate but fails 3 of 18 minimal pairs. (2) The lexicon is
+interim board (20 valence and 19 arousal uploads; the final ranking uses another subset); it passes every gate but fails 3 of 18 minimal pairs. (2) The lexicon is
 English; French and Italian are scored through a translation, so arousal comparisons across languages are weak.
 (3) Topic tags are dictionaries covering 29-43 % of substantive rows; their precision (67 % loose, 78 % strict) was
 spot-checked by an AI assistant (human re-read pending), so topic's part may be understated. (4) Texts are
