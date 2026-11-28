@@ -1,0 +1,269 @@
+{
+ "lists": {
+  "mourn": {
+   "regex_en": "condolence\\w*|sympath\\w*|passed away|the late(?![^\\W\\d_])|in memory|memory of|memorial\\w*|minute's silence|moment of silence|moment's silence|thoughts and prayers|thoughts are with|prayers are with|rest in peace|bereave\\w*|mourn\\w*|sorrow\\w*|sadness|saddened|sad(?![^\\W\\d_])|sadly|griev\\w*|grief|tragic\\w*|traged\\w*|loss of life|lost (?:his|her|their) li(?:fe|ves)|heartbreak\\w*|heartfelt|deepest sympathy|funeral\\w*|obituar\\w*|eulog\\w*|remembrance|in loving",
+   "regex_fr": "condoléances|sympathie|à la mémoire|la mémoire d|mémoire des|minute de silence|recueillement|nous a quitt\\w*|nous ont quitt\\w*|disparu\\w*|disparition\\w*|regretté\\w*|nos pensées|mes pensées|pensées vont|tristesse|triste\\w*|deuil\\w*|endeuill\\w*|douleur\\w*|chagrin|drame\\w*|tragédie\\w*|tragique\\w*|obsèques|funérailles|décès|décéd\\w*|perte\\w* humaine\\w*|émotion\\w*",
+   "reason": "condolence, memory, silence, sympathy, loss: a reader model reads these texts as sad"
+  },
+  "praise_in_mourning": {
+   "regex_en": "tribute\\w*|hono[u]?r(?:ed|s|ing)?|courage\\w*|dedicat\\w*|distinguished|hero\\w*|legacy|commemorat\\w*|salute\\w*|devot\\w*|service to|served",
+   "regex_fr": "hommage\\w*|honneur|honor\\w+|courage\\w*|dévouement|dévoué\\w*|engagement|salu(?:e|er|ons|ant)|mémoire|servi\\w*|exemplaire\\w*|fidélité",
+   "reason": "tribute / honour / courage words count as mourning when the text has a mourning cue (a eulogy)"
+  },
+  "verdict_pos": {
+   "regex_en": "yes(?![^\\W\\d_])|agreed|i agree|hear, hear|indeed|absolutely|quite right|exactly|well said|excellent|certainly|of course|aye(?![^\\W\\d_])|correct(?![^\\W\\d_])|that is right|i welcome|good(?![^\\W\\d_])|thank\\w*|very good|so ordered|without objection",
+   "regex_fr": "oui(?![^\\W\\d_])|exactement|absolument|tout à fait|évidemment|très juste|parfait\\w*|excellent\\w*|bien sûr|certainement|adopté\\w*|favorable|d'accord|bravo|très bien|merci|bonne idée|c'est vrai|voilà|juste(?![^\\W\\d_])|sagesse|accepté\\w*",
+   "reason": "approval replies and positive verdicts in debate (agreement, adoption, assent)"
+  },
+  "verdict_neg": {
+   "regex_en": "no(?![^\\W\\d_])|nay(?![^\\W\\d_])|rubbish|nonsense|shame\\w*|disgrace\\w*|resign\\w*|withdraw|not true|never(?![^\\W\\d_])|wrong|ridiculous|answer(?![^\\W\\d_])|object\\w*|out of order|liar\\w*|lie(?![^\\W\\d_])|misleading|scandal\\w*|outrag\\w*|oh(?![^\\W\\d_])",
+   "regex_fr": "non(?![^\\W\\d_])|défavorable|rejeté\\w*|jamais|zéro|faux|fausse|n'importe quoi|honte|scandal\\w*|menteu\\w*|démission|retir\\w*|retrait|irrecevable|pas du tout|pas vrai|et alors|ridicule\\w*|incroyable|lamentable|minable|inadmissible|caricatur\\w*|démagog\\w*|scandaleu\\w*|hors sujet|ça suffit",
+   "reason": "refusal replies and negative verdicts / heckles (rejection, denial, protest)"
+  },
+  "conflict_hi": {
+   "regex_en": "shame\\w*|disgrace\\w*|scandal\\w*|outrag\\w*|appalling|unacceptable|hypocri\\w*|lie[sd]?(?![^\\W\\d_])|lying|liar\\w*|mislead\\w*|misled|dishonest\\w*|betray\\w*|incompeten\\w*|chaos|shambles|fiasco|absurd\\w*|ridiculous|nonsense|rubbish|contempt\\w*|disgust\\w*|pathetic|insult\\w*|how dare|resign\\w*|withdraw|order, order|order!|answer the question|accus\\w*|blame\\w*|condemn\\w*|denounc\\w*|attack\\w*|fight\\w*|furious|anger|angry|outcry|reckless\\w*|arrogan\\w*|cover-up|sleaze|corrupt\\w*",
+   "regex_fr": "honte\\w*|scandal\\w*|inacceptable\\w*|inadmissible\\w*|intolérable\\w*|mensong\\w*|menteu\\w*|mentez|mentir|hypocri\\w*|trahi\\w*|incompéten\\w*|chaos|fiasco|absurd\\w*|ridicule\\w*|n'importe quoi|mépris\\w*|arrogan\\w*|irresponsab\\w*|démagog\\w*|provocation\\w*|indigne\\w*|lamentable\\w*|insult\\w*|grotesque\\w*|mascarade|imposture|malhonnêt\\w*|insupportable\\w*|démission|taisez|ça suffit|arrêtez|calmez|laissez-le parler|accus\\w*|condamn\\w*|dénon\\w*|colère|furieu\\w*|attaqu\\w*|combat\\w*|exclamations|protestations|huées|brouhaha|claquements",
+   "reason": "attack, accusation, protest and heckling: high arousal"
+  },
+  "procedure_lo": {
+   "regex_en": "i yield|yields? (?:back|the balance|myself|to)|unanimous consent|without objection|so ordered|the clerk will|the question is|beg to move|to ask the|if he will|if she will|what steps|what plans|second reading|third reading|amendment no|clause \\d|subsection|pursuant|in the name of|reserves? the balance|the gentleman from|the gentlewoman from|the senator from|the chair recognizes|the yeas and nays|quorum|be printed in the record|i ask that|i move(?![^\\W\\d_])|i rise",
+   "regex_fr": "la parole est|mets aux voix|amendement\\w* n°|sous-amendement\\w*|alinéa\\w*|défendu|rédactionnel\\w*|de coordination|de précision|avis de la commission|avis du gouvernement|même avis|je le retire|scrutin|ordre du jour|la séance est|suspendue|est adopté|n'est pas adopté|sont adoptés|pour soutenir|pour un rappel au règlement|je suis saisi|saisi d'un|il est procédé|l'article \\d|article \\d|rapporteur\\w*",
+   "reason": "procedure and boilerplate (giving the floor, putting to the vote, yielding time, formal questions): low arousal"
+  },
+  "ceremony_lo": {
+   "regex_en": "thank\\w*|grateful\\w*|gratitude|appreciat\\w*|congratulat\\w*|commend\\w*|i welcome|best wishes|pleasure|pleased",
+   "regex_fr": "merci|remerci\\w*|gratitude|reconnaissant\\w*|félicit\\w*|bienvenue|plaisir|je salue|nous saluons",
+   "reason": "thanks and formal courtesy: calm, low arousal"
+  }
+ },
+ "families": {
+  "V_mourn": {
+   "target": "V",
+   "high": [],
+   "low": [
+    "mourn",
+    "praise_in_mourning"
+   ],
+   "gate": {
+    "praise_in_mourning": "mourn"
+   },
+   "reason": "eulogies and condolences read sad (negative valence) although the lexicon and C see honour / tribute as positive"
+  },
+  "V_verdict": {
+   "target": "V",
+   "high": [
+    "verdict_pos"
+   ],
+   "low": [
+    "verdict_neg"
+   ],
+   "max_words": 12,
+   "reason": "short replies and verdicts (oui / non, favorable / défavorable, agreed / rubbish): polarity the word average misses on 1-12 word texts"
+  },
+  "A_conflict": {
+   "target": "A",
+   "high": [
+    "conflict_hi"
+   ],
+   "low": [
+    "procedure_lo",
+    "ceremony_lo"
+   ],
+   "reason": "attack and heckling up, procedure and ceremony down"
+  },
+  "A_proc": {
+   "target": "A",
+   "high": [],
+   "low": [
+    "procedure_lo"
+   ],
+   "reason": "procedural boilerplate alone: low arousal"
+  },
+  "A_mourn": {
+   "target": "A",
+   "high": [],
+   "low": [
+    "mourn",
+    "praise_in_mourning"
+   ],
+   "gate": {
+    "praise_in_mourning": "mourn"
+   },
+   "reason": "eulogies and condolences are calm and sad: low arousal"
+  },
+  "V_shrink": {
+   "target": "V",
+   "kind": "shrink",
+   "reason": "procedural boilerplate: the lexicon deviation is noise, pull it toward the language mean"
+  }
+ },
+ "stats": {
+  "V_mourn": {
+   "low": {
+    "q": 0.011363636363636364,
+    "mu_sd": {
+     "FR": [
+      0.006138830481338709,
+      0.08534035397099225
+     ],
+     "EN": [
+      0.02532452501091023,
+      0.15501765756172473
+     ]
+    },
+    "support_FR": 0.007950387863051618,
+    "support_EN": 0.033067605120006865
+   }
+  },
+  "V_verdict": {
+   "high": {
+    "q": 0.5,
+    "mu_sd": {
+     "FR": [
+      0.054465853545268464,
+      0.18948381786216892
+     ],
+     "EN": [
+      0.0036261968075869963,
+      0.03799508121266422
+     ]
+    },
+    "support_FR": 0.08462173964357371,
+    "support_EN": 0.0109063012993144
+   },
+   "low": {
+    "q": 0.2857142857142857,
+    "mu_sd": {
+     "FR": [
+      0.034147895703921904,
+      0.188773687074963
+     ],
+     "EN": [
+      0.0037857075213944833,
+      0.048565393002838256
+     ]
+    },
+    "support_FR": 0.040202568586848064,
+    "support_EN": 0.007746531763999013
+   }
+  },
+  "A_conflict": {
+   "high": {
+    "q": 0.009009009009009009,
+    "mu_sd": {
+     "FR": [
+      0.046044466084910605,
+      0.3116793063111268
+     ],
+     "EN": [
+      0.05761132754373461,
+      0.2393521131806811
+     ]
+    },
+    "support_FR": 0.03767582588543287,
+    "support_EN": 0.07574327006641417
+   },
+   "low": {
+    "q": 0.045454545454545456,
+    "mu_sd": {
+     "FR": [
+      0.43880224146727875,
+      0.6320034503983829
+     ],
+     "EN": [
+      0.24863696663786225,
+      0.40534646507413397
+     ]
+    },
+    "support_FR": 0.43755029344548996,
+    "support_EN": 0.43881098247910477
+   }
+  },
+  "A_proc": {
+   "low": {
+    "q": 0.058823529411764705,
+    "mu_sd": {
+     "FR": [
+      0.36565241699212025,
+      0.5480750832463357
+     ],
+     "EN": [
+      0.17371309125009565,
+      0.3367037127199938
+     ]
+    },
+    "support_FR": 0.4153836249906119,
+    "support_EN": 0.33341201463472203
+   }
+  },
+  "A_mourn": {
+   "low": {
+    "q": 0.011363636363636364,
+    "mu_sd": {
+     "FR": [
+      0.006138830481338709,
+      0.08534035397099225
+     ],
+     "EN": [
+      0.02532452501091023,
+      0.15501765756172473
+     ]
+    },
+    "support_FR": 0.007950387863051618,
+    "support_EN": 0.033067605120006865
+   }
+  }
+ },
+ "match": "regex preceded by a non-letter (word-initial), on lower-cased clean_text; density = matches / letter-run words; a gated list counts only in texts where its gate list matched",
+ "shrink": {
+  "weights": {
+   "raw": 0.101,
+   "T4c": 0.262,
+   "PL": 0.066
+  },
+  "shape_lang": {
+   "raw": {
+    "FR": [
+     0.5548648722717219,
+     0.09148884259131851
+    ],
+    "EN": [
+     0.5731953205119596,
+     0.048746274587393015
+    ]
+   },
+   "T4c": {
+    "FR": [
+     0.567653777941638,
+     0.07668756304466828
+    ],
+    "EN": [
+     0.597816147520447,
+     0.04704660461695393
+    ]
+   },
+   "PL": {
+    "FR": [
+     0.5729999848862847,
+     0.12399966261984804
+    ],
+    "EN": [
+     0.5729999548803952,
+     0.12399966309039229
+    ]
+   }
+  },
+  "blend_lang": {
+   "FR": [
+    -1.9333458986165832e-16,
+    0.42412125771544995
+   ],
+   "EN": [
+    2.0736202067181018e-16,
+    0.4235613452699373
+   ]
+  },
+  "max_words": 40,
+  "how": "x = -1[procedure_lo cue and <= 40 words] * zK; zK = z_lang(sum_s w_s z_lang(shape_s)), the F2 known-blend weights"
+ }
+}

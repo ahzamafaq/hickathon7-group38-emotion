@@ -1,5 +1,5 @@
 # Python >= 3.11 (tested on 3.12.14; before Method 6 also on 3.11.16, same predictions): the packages the notebook imports.
-# Method 6 (F, upload F3) needs lightgbm (its "!" models) and scikit-learn (its text student); no other new package.
+# Method 6 (F, upload F4) needs lightgbm (its "!" models) and scikit-learn (its text students); no other new package.
 lightgbm==4.7.0
 numpy==2.5.5; python_version >= "3.12"
 numpy==2.4.6; python_version < "3.12"

@@ -1,0 +1,61 @@
+{
+ "note": "per-language standardisation (coach, 28 Nov: English and French speeches have the same target distributions); constants from test rows",
+ "lang_rule": "FR = assemblee, senat; EN = uk_commons, us_congress (other/blank source: EN constants)",
+ "valence": {
+  "component": "nrc_V_mean",
+  "z_constants": {
+   "EN": [
+    0.5731953382492065,
+    0.04874640703201294
+   ],
+   "FR": [
+    0.5548648834228516,
+    0.09148909151554108
+   ]
+  },
+  "out_mean": 0.573,
+  "out_sd": 0.124
+ },
+ "arousal": {
+  "components": {
+   "T4c": [
+    0.79,
+    {
+     "EN": [
+      0.4653691053390503,
+      0.03434523567557335
+     ],
+     "FR": [
+      0.45440757274627686,
+      0.0509803369641304
+     ]
+    }
+   ],
+   "nrc_A_mean": [
+    -0.61,
+    {
+     "EN": [
+      0.4681950807571411,
+      0.038902491331100464
+     ],
+     "FR": [
+      0.45039817690849304,
+      0.06865321099758148
+     ]
+    }
+   ]
+  },
+  "blend_z_constants": {
+   "EN": [
+    -6.110781723753289e-07,
+    0.2916860443368754
+   ],
+   "FR": [
+    -4.6830777769631246e-07,
+    0.3042372267910052
+   ]
+  },
+  "out_mean": 0.46,
+  "out_sd": 0.06
+ }
+}

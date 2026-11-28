@@ -264,9 +264,9 @@ def solve(tgt, vecs, obs_known, probes, U, scale=None, extra=(), known_shape=Non
 
 # ------------------------------------------------------------------ real data
 def load_probes():
-    """Probe JSONs (group38_P<k>_*) then bundle uploads (group38_B<k>_*), in number order."""
+    """Probe JSONs (group38_P<k>_*), bundle (B), split (S) and push-2 measurement (M) uploads, in number order."""
     out = []
-    for pre in ("P", "B", "S"):
+    for pre in ("P", "B", "S", "M"):
         for j in sorted(glob.glob(f"{SUB}/group38_{pre}[0-9]*_*.json"), key=lambda p: int(p.split(f"group38_{pre}")[1].split("_")[0])):
             out.append(json.load(open(j)))
     return out

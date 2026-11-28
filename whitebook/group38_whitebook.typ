@@ -58,8 +58,8 @@ and no pre-trained AI model, then test whether the rise is still there once thos
   transcription, and show how much of a rise is left after each one.
 - Fair across countries: every parliament is compared with its own past, never with another country's level, and we
   report where the measure travels across languages (valence) and where it does not (arousal).
-- Open and frugal: no black-box model and no GPU; our final score rates 10,000 speeches in about 3 seconds on one
-  laptop. Without any label it agrees with the organisers' hidden scores at a concordance of 0.57 (valence) and 0.68
+- Open and frugal: no black-box model and no GPU; our notebook rates 10,000 speeches in about 20 seconds on one
+  laptop. Without any label it agrees with the organisers' hidden scores at a concordance of 0.60 (valence) and 0.70
   (arousal) on the interim leaderboard, against 0.27 and 0.13 for the plain word list.
 - Honest about its limits: no human has rated these speeches yet, so the scores describe emotional word use and are
   unvalidated against human judgement. Every chart says so.
