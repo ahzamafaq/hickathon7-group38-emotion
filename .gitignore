@@ -1,0 +1,16 @@
+# Data: the organisers' files and everything derived from them stay out of git
+*.csv
+*.parquet
+*.xlsx
+*.xls
+outputs/
+
+# Python / Jupyter
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+live_run*.ipynb
+
+# OS
+.DS_Store
