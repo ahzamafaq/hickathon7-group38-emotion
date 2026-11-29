@@ -119,5 +119,5 @@ family has `"columns": null` and a `file_map`, and its files are `<family>_featu
 (LightGBM models, scored as the clipped logit of the mean fold probability). The x0 scores of F are in
 `EXTERNAL_SCORES` (5.5): `V_S` skeleton text student, `V_C` ceremony against conflict, `V_L` scaling by length, `negV`,
 `absV`, `celled_A`, and the second round's sitting mood, text students and cue lists (files in
-`final_features/push2/`). `notebooks/params/final_features_F2/` keeps the F2 version for reference; no code reads it. A new x0 score needs one function `f(df, folder, inputs)` added there (`inputs` holds the FR
+`final_features/push2/`). A new x0 score needs one function `f(df, folder, inputs)` added there (`inputs` holds the FR
 flag, the known shapes and a cache); without it F stops with an error naming the atom.

@@ -5,7 +5,7 @@ Our project for the Hi! PARIS Hi!ckathon #7, **AI & Democracy: from parliamentar
 
 - Task 1: a valence and arousal score for every parliamentary speech, with no labels and no pre-trained model. The
   organisers grade it with Lin's concordance correlation (CCC), which rewards the right level and spread as well as
-  the right ranking. Without labels, we treated each leaderboard upload as one measurement: first of the hidden
+  a close correlation. Without labels, we treated each leaderboard upload as one measurement: first of the hidden
   target's mean and spread, then of the correlation with the target of each family of provided features, and later of
   each score of our own (text students trained from scratch on our own score, hand-written cue lists), every one made
   independent of what was already measured. Each kept piece is weighted by its measured correlation. Our final model

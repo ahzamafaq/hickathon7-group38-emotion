@@ -62,7 +62,7 @@ Trends therefore use substantive rows: at least 20 words, not a procedural formu
 placeholders removed (n = 133,671 Assemblée, 103,213 Sénat, 264,282 Commons, 181,078 Congress, 181,780 Italy).
 
 *Task 1: scoring without labels.* The metric is Lin's concordance correlation (CCC, confirmed by the organisers):
-the level and spread of the scores count as well as their ranking.
+the level and spread of the scores count as well as their correlation.
 - *A label-free ladder.* Each rung must pass label-free gates (procedural lines calmer and nearer neutral, audience
   cues raising arousal) and 18 real minimal pairs (necessary conditions, not accuracy). *T0:* NRC means (4/18 pairs).
   *T1:* negation flips valence (VADER −0.74), strong words weigh 2, Kelley shrinkage toward the parliament mean (validity:
