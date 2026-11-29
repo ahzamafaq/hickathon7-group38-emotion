@@ -23,9 +23,8 @@
 == Problem and challenge
 We are often told that politicians sound angrier than ever: in the French Assemblée, "emotional" speeches are said to
 have gone from about 27 % to 40 % between the 2007 and the 2022 legislatures (Algan et al., with an AI classifier). But
-emotion in text is measured by software, and software can be fooled. Speech lengths changed, the topics of the day
-changed, the way transcripts are written changed, and the word lists that score emotion were built for English, so
-French and Italian are read through a machine translation. Our challenge: score the emotion of 1.68 million
+emotion in text is measured by software, and other changes can fool it: speech lengths, topics and transcript formats
+changed, and the emotion word lists were built for English, so French and Italian are read through a machine translation. Our challenge: score the emotion of 1.68 million
 parliamentary speeches and interjections (France's Assemblée and Sénat, the UK Commons, the US Congress, and Italy) with no human labels
 and without running any pre-trained AI model, then test whether the rise is still there once those other changes are taken out.
 
@@ -61,20 +60,19 @@ and without running any pre-trained AI model, then test whether the rise is stil
 - Open and frugal: no pre-trained model and no GPU; 10,000 speeches rated in about 15 seconds on one laptop. With
   no labels, tuned on leaderboard feedback only, it reaches a concordance of 0.60 (valence) and 0.70 (arousal) with the
   organisers' hidden scores (interim board), against many teams' early 0.27 and 0.13 (likely the plain word list).
-- Honest about its limits: we have no human ratings of these speeches, so the scores describe emotional word use and are
-  unvalidated against human judgement. Our website says so.
+- Limits: we have no human ratings of these speeches, so the scores describe emotional word use and are unvalidated
+  against human judgement.
 
 == Real-world use case
-A journalist is about to write "Parliament is angrier than ever". On our website she picks a topic, say immigration,
-drags the year slider and reads each parliament's trend within that topic, then checks the
-robustness badge of her parliament. She quotes the controlled number and its uncertainty instead of the raw one.
-- Researchers: one reproducible measure for five parliaments, every number with its sample size and confidence
-  interval, and a specification curve that shows which analysis choices matter.
+A journalist is about to write "Parliament is angrier than ever". On our website they pick a topic, say immigration,
+drag the year slider and read each parliament's trend within that topic, then check the
+robustness badge of their parliament. They quote the controlled number and its uncertainty instead of the raw one.
+- Researchers: one reproducible measure for five parliaments, with sample sizes and confidence intervals in our paper,
+  and a specification curve that shows which analysis choices matter.
 - Institutions (parliament services, civic-tech bodies): monitor the tone of debate by theme, and track "LLM-style
   language" in transcripts as a transparency indicator.
 - Citizens: compare their parliament with others on our website, #link("https://ahzamafaq.github.io/hickathon7-group38-emotion/")[ahzamafaq.github.io/hickathon7-group38-emotion].
 
 == Key takeaway
-*Emotional intensity rises clearly only in the UK Commons; elsewhere the rise is small and fragile, and topics explain
-almost none of it.* Before repeating that "politics has never been so emotional", compare each parliament with its own
+*Emotional intensity rises clearly only in the UK Commons.* Before repeating that "politics has never been so emotional", compare each parliament with its own
 past, once topic, length and transcript changes are taken out.

@@ -69,14 +69,14 @@ the level and spread of the scores count as well as their correlation.
   NRC v1 vs Warriner, Mohammad 2018), small arousal points for "!", intensifiers and audience cues (16/18).
   *T4c:* T1 plus the change in our own lexicon score once US speaker names and pre-2013 stage directions are removed
   (word values recovered from the data; 16/18). Other rungs: see our repository.
-- *Each upload as one measurement.* Every leaderboard score is one exact equation about the hidden target. Uploads of
+- *Each upload as one measurement.* Every leaderboard score is one equation about the hidden target. Uploads of
   known shapes at chosen levels first gave its mean and spread (valence about 0.485, sd 0.08; arousal about 0.52,
   sd 0.085). We then grouped the provided columns into families, made each independent of the others and of all
   already measured (Gram-Schmidt), and uploaded it at that mean and spread, so its score is its correlation r with
   the target. Families enter with weight r; those under the noise threshold were dropped (for arousal: pronouns,
   word-vector arousal, audience cues). English and French speeches share the same target distributions (a
   coach), so every part is standardised within language.
-- *What mattered.* Valence: a text model trained from scratch on frequent words (no pre-trained parts) with a
+- *What mattered.* Valence: a text model trained from scratch on frequent words with a
   ceremony vs conflict cue score (bundle r 0.28, mostly these two); questions, length, word meaning, dominance (0.15);
   thanks, politeness, cooperation vs confrontation (0.12); negation and own-language framing (0.08). Arousal: "!" content
   (our small model of which content goes with "!"), confrontation and extreme words (0.25), then that group
@@ -150,8 +150,7 @@ sign in all five parliaments (profile congruence 0.82-0.99; French-English 0.91-
 
 *1. A clear rise only in the UK.* Under M4
 the arousal slope has a CI above 0 in all four parliaments (Table 1, Fig. 1a; T1 within 0.02), but it is small: over 31 years the Commons moves by about a third of a speech-level SD,
-and its share of high-intensity speeches goes from 25.9 % (1988) to 38.5 % (2019). The UK rise is already there in
-1988-2009 (+0.092 [+0.076, +0.109]) and holds in 100 % of specifications.
+and its share of high-intensity speeches goes from 25.9 % (1988) to 38.5 % (2019).
 
 *2. Elsewhere small and fragile.* _Who speaks:_ within US speakers the slope falls to +0.017 [−0.007, +0.042];
 with speaker names removed from the text (T4c) it stays +0.057 [+0.037, +0.077] (within speakers +0.011), so it is
@@ -159,38 +158,38 @@ turnover, not the names (speaker effects, US only, mix time with seniority). _Pe
 2007-2019 the Sénat slope is +0.009 [−0.034, +0.051]. _Which speeches:_ with all rows and row-type dummies the US and
 Assemblée slopes are about 0 (2.5 % and 4 % of specifications above 0), while the Sénat rise is larger. _Format
 breaks:_ the Assemblée is flat in 2007-2021 without era dummies (+0.022 [−0.013, +0.057]), then steps up in 2022-23
-(+0.17 SD, new legislature); a steady rise appears only if the mid-2013 drop is treated as a transcript artefact, and
+(yearly level about +0.17 SD, new legislature); a steady rise appears only if the mid-2013 drop is treated as a transcript artefact, and
 removing stage-direction text does not remove that drop. Algan-style high-intensity share by
 legislature: 25.0, 23.6, 24.9 %, then 31.4 % in 2022-24 (28.2 % in 2024): flat, then a step, in Algan's direction.
 
 *3. Topic mix explains almost none of it.* Measured with the 10 provided dictionaries, it accounts for no more than
-0.02 SD per decade, at most about 15 % of a raw slope. Length explains +0.032 of the US raw +0.117. In the Commons, +0.304 of a
+0.02 SD per decade, at most about 16 % of a raw slope in the four main parliaments. Length explains +0.032 of the US raw +0.117. In the Commons, +0.304 of a
 +0.325 [+0.308, +0.340] SD rise (1988-93 to 2014-19) happens within topic-by-length cells.
 
 *4. Where emotion is.* International & defence is the most arousing topic in every parliament (T1 +0.41 to +0.59 SD).
 Immigration & asylum is negative everywhere (−0.15 to −0.35 SD) and the most negative topic in both French chambers;
 public finances is the most negative in the UK (−0.27) and the US (−0.50). Within topics, the arousal point estimate
 is positive in all 44 theme-parliament cells, with the CI above 0 in 35 (4 of 11 in the Assemblée). Digital, AI &
-information rises fastest in the Commons (+0.208) and is first or second in all four.
+information has the highest point estimate in the Commons (+0.208) and is first or second in all four.
 
 *5. Theatricality (track 4).* A speech 1 SD more arousing is followed by a short "!" interjection more often: Sénat
 +1.06 pp [+0.71, +1.41] on a 13.9 % base (n = 99,513); Assemblée +0.76 pp [+0.52, +1.00] on 10.3 % (n = 91,474).
 
 *6. Events and generative AI (track 5).* Two event statistics, 124 tests: 1 of 64 (12-month difference) and 6 of 60
-(ITS) pass placebo p < 0.05, about 3 expected by chance for each (fewer independent tests, as T0 and T1 are near-duplicates); all are in US
+(ITS) pass placebo p < 0.05, about 3 expected by chance for each; all are in US
 Congress. No arousal jump at ChatGPT on either. The strongest signal, a US valence drop after Dec 2022 (−0.24 SD,
 p = 0.004), coincides with the start of the 118th Congress and matches a recurring new-Congress reset, so we do not
 attribute it to ChatGPT. "LLM-style language" ("delve", "underscore", "showcase", etc.) does rise in Congress: 18.9 %
 [17.3, 20.5] of substantive rows in 2024H1 (n = 2,038) against a projected 10.8 % [8.5, 13.2], mostly in ceremonial
-tributes; no excess in the Assemblée or Sénat. Not proof of LLM-written speech: people now also say these words.
+tributes; no excess in the Assemblée or Sénat. Not proof of LLM-written speech.
 
-*Limits.* (1) No labels: the scores are unvalidated against human ratings (gold set on hold). F4 is tuned on the
+*Limits.* (1) No labels: the scores are unvalidated against human ratings. F4 is tuned on the
 interim board (17 scored uploads per target; final ranking on another subset); it passes every gate but fails 3 of 18 minimal pairs. (2) The lexicon is
 English; French and Italian are scored through a translation, so arousal comparisons across languages are weak.
 (3) Topic tags are dictionaries covering 29-43 % of substantive rows; their precision (67 % loose, 78 % strict) was
 spot-checked by an AI assistant (human re-read pending), so topic's part may be understated. (4) Texts are
 length-filtered (no speech over about 400 words); UK data end in 2019, Italy in 2022. (5) Associations, not causes;
-CIs ignore multiple looks and treat years as independent (Newey-West to do).
+CIs ignore multiple looks and treat years as independent.
 
 *Next.* A human-rated gold set; data-driven topics (clusters of the provided word vectors); original-language
 lexicons; speaker metadata; audio for arousal (Cochrane et al. 2022).
