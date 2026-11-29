@@ -29,6 +29,9 @@ md5 -q outputs/predictions_sample_group38.csv      # on Linux: md5sum outputs/pr
   notebook's metadata names the kernel of our own environment (`hk38`), which other machines do not have.
 - Data location: if the data folder is somewhere else, run `export HK_DATA="/path/to/Dataset files"` before step 2
   (or set `DATA_DIR_OVERRIDE` in section 0).
+- Only the first 10,000 lines: the notebook reads at most `EVAL_NROWS = 10000` lines of the input file (section 0),
+  as `pd.read_csv(path, nrows=10000)` would. To run on the organisers' `train.csv`: `export HK_EVAL_CSV=/path/to/train.csv`
+  before running; section 8 then prints `Evaluation: 10,000 rows from train.csv ...`.
 - Another input file: `export HK_EVAL_CSV=/path/to/their.csv` before step 2 makes section 8 run on that file (it
   needs the same columns as the organisers' files). If the data folder has no `sample_x_test.csv`, sections 1-7 use
   it too.
