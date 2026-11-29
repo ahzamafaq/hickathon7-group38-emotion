@@ -334,7 +334,7 @@
     // Badges: arousal, the specifications with the two Task 2 scores (T0, T1), as in the paper.
     el('f3-badges').innerHTML = PARL.map(function (p) {
       var r = d[1].rows.filter(function (x) { return x.source === p && x.outcome === 'A'; })[0];
-      return r ? '<span class="badge">' + NAME[p] + ': <b>' + pct(r.share_pos_sig_t0t1) + '</b> of ' + r.n_specs_t0t1 + ' above 0</span>' : '';
+      return r ? '<span class="badge">' + NAME[p] + ': <b>' + pct(r.share_pos_sig_t0t1) + '</b> of ' + r.n_specs_t0t1 + ' with CI above 0</span>' : '';
     }).join('');
     PARL.forEach(function (p) { el('f3-src').add(new Option(NAME[p], p)); });
     el('f3-src').value = 'uk_commons';

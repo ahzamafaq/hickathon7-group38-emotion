@@ -23,11 +23,11 @@
 == Problem and challenge
 We are often told that politicians sound angrier than ever: in the French Assemblée, "emotional" speeches are said to
 have gone from about 27 % to 40 % between the 2007 and the 2022 legislatures (Algan et al., with an AI classifier). But
-emotion in text is measured by software, and software can be fooled. Speeches got shorter, the topics of the day
+emotion in text is measured by software, and software can be fooled. Speech lengths changed, the topics of the day
 changed, the way transcripts are written changed, and the word lists that score emotion were built for English, so
 French and Italian are read through a machine translation. Our challenge: score the emotion of 1.68 million
-parliamentary speeches (France's Assemblée and Sénat, the UK Commons, the US Congress, and Italy) with no human labels
-and no pre-trained AI model, then test whether the rise is still there once those other changes are taken out.
+parliamentary speeches and interjections (France's Assemblée and Sénat, the UK Commons, the US Congress, and Italy) with no human labels
+and without running any pre-trained AI model, then test whether the rise is still there once those other changes are taken out.
 
 == Key findings, with evidence
 + *A clear rise only in the UK.* In the Commons, emotional intensity (arousal) rises by about 0.11 standard deviations
@@ -41,8 +41,8 @@ and no pre-trained AI model, then test whether the rise is still there once thos
 + *Topics explain almost none of it.* Changes in what parliaments talk about explain at most 0.02 SD per decade. Defence is the
   most intense topic in every parliament (+0.41 to +0.59 SD); immigration is negative in tone everywhere (−0.15 to
   −0.35 SD) and the most negative topic in France, while public finances is the most negative in the UK and the US.
-+ *AI-style words in the US Congress, but no ChatGPT jump in emotion.* Words typical of AI writing ("unwavering",
-  "testament", "fostering") appear in 18.9 % of US speeches in early 2024 against 10.9 % expected, mostly in prepared
++ *AI-style words in the US Congress, but no ChatGPT jump in emotion.* Words often linked to AI writing ("delve",
+  "underscore", "showcase") appear in 18.9 % of US speeches in early 2024 against 10.8 % expected, mostly in ceremonial
   tributes; not in the French chambers. This is "LLM-style language", not proof that an AI wrote the speeches.
   Emotional intensity shows no jump after ChatGPT's release; a US dip in positive tone in 2023 matches the start of a
   new Congress.
@@ -57,12 +57,12 @@ and no pre-trained AI model, then test whether the rise is still there once thos
 - Checking a headline before it spreads: we separate a real change in tone from changes in topic, length and
   transcription, and show how much of a rise is left after each one.
 - Fair across countries: every parliament is compared with its own past, never with another country's level, and we
-  report where the measure travels across languages (valence) and where it does not (arousal).
-- Open and frugal: no black-box model and no GPU; our notebook rates 10,000 speeches in about 20 seconds on one
-  laptop. Without any label it agrees with the organisers' hidden scores at a concordance of 0.60 (valence) and 0.70
-  (arousal) on the interim leaderboard, against 0.27 and 0.13 for the plain word list.
-- Honest about its limits: no human has rated these speeches yet, so the scores describe emotional word use and are
-  unvalidated against human judgement. Every chart says so.
+  report where the measure travels across languages (valence) and where it travels less well (arousal).
+- Open and frugal: no pre-trained model and no GPU; 10,000 speeches rated in about 20 seconds on one laptop. With
+  no labels, tuned on leaderboard feedback only, it reaches a concordance of 0.60 (valence) and 0.70 (arousal) with the
+  organisers' hidden scores (interim board), against many teams' early 0.27 and 0.13 (likely the plain word list).
+- Honest about its limits: we have no human ratings of these speeches, so the scores describe emotional word use and are
+  unvalidated against human judgement. Our website says so.
 
 == Real-world use case
 A journalist is about to write "Parliament is angrier than ever". On our website she picks a topic, say immigration,
@@ -75,6 +75,6 @@ robustness badge of her parliament. She quotes the controlled number and its unc
 - Citizens: compare their own parliament with others on the open website, #tbd[site link].
 
 == Key takeaway
-*Emotional intensity rises clearly only in the UK Commons. Elsewhere the rise is small and fragile, and topics explain
+*Emotional intensity rises clearly only in the UK Commons; elsewhere the rise is small and fragile, and topics explain
 almost none of it.* Before repeating that "politics has never been so emotional", compare each parliament with its own
-past and look at the number that is left once topic, length and transcript changes are taken out.
+past, once topic, length and transcript changes are taken out.

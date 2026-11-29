@@ -28,7 +28,7 @@
 = I. Overview
 *Problem.* Political speech is said to be getting more emotional: Algan, Renault & Subtil report that "emotional"
 Assemblée speeches went from about 27 % to 40 % between the 2007 and 2022 legislatures (GPT-4o-mini classifier,
-speeches over 50 words). Part of such a rise can be an illusion: speeches got shorter, topics and transcript formats changed, and the
+speeches over 50 words). Part of such a rise can be an illusion: speech lengths, topics and transcript formats changed, and the
 provided lexicon is English, so French and Italian are scored through a machine translation. *Terms:* _valence_ = pleasant vs unpleasant, _arousal_ = calm vs excited; a _lexicon_
 (here NRC VAD v2.1, Mohammad 2025) gives over 55,000 English terms human ratings, provided rescaled to 0-1 (0.5 =
 neutral), and a speech's lexicon score is the mean over its rated words.
@@ -49,7 +49,7 @@ of 438,394 Italian speeches apart; (3) an open website by theme, year and parlia
 
 = III. Scientific approach
 *Data and cleaning.* Each speech comes with 218 provided columns (NRC VAD lexicon aggregates, style and context cues,
-50-d mean GloVe vectors computed by the organisers, used as given). No labels exist; we run no pre-trained model or LLM. Five data facts shape our choices:
+the organisers' 50-d mean GloVe vectors). No labels exist; no score uses a pre-trained model or LLM. Five data facts shape our choices:
 (i) French rows' lexicon features come from a machine translation (English/source word-count ratio 0.93-0.95, 1.00 in UK/US);
 (ii) 99.6 % of US rows start with a speaker-name prefix ("Mr./Ms. NAME.") that moves the lexicon score (the same
 sentence gets arousal 0.413 or 0.517 depending on the speaker);
@@ -65,8 +65,8 @@ placeholders removed (n = 133,671 Assemblée, 103,213 Sénat, 264,282 Commons, 1
 the level and spread of the scores count as well as their ranking.
 - *A label-free ladder.* Each rung must pass label-free gates (procedural lines calmer and nearer neutral, audience
   cues raising arousal) and 18 real minimal pairs (necessary conditions, not accuracy). *T0:* NRC means (4/18 pairs).
-  *T1:* negation flips valence (VADER −0.74), strong words weigh 2, Kelley shrinkage toward the parliament mean (validity
-  from NRC vs Warriner), small arousal points for "!", intensifiers and audience cues (16/18).
+  *T1:* negation flips valence (VADER −0.74), strong words weigh 2, Kelley shrinkage toward the parliament mean (validity:
+  NRC v1 vs Warriner, Mohammad 2018), small arousal points for "!", intensifiers and audience cues (16/18).
   *T4c:* T1 plus the change in our own lexicon score once US speaker names and pre-2013 stage directions are removed
   (word values recovered from the data; 16/18). Other rungs: see the notebook.
 - *Each upload as one measurement.* Every leaderboard score is one exact equation about the hidden target. Uploads of
@@ -74,17 +74,17 @@ the level and spread of the scores count as well as their ranking.
   sd 0.085). We then grouped the provided columns into families, made each independent of the others and of all
   already measured (Gram-Schmidt), and uploaded it at that mean and spread, so its score is its correlation r with
   the target. Families enter with weight r; those under the noise threshold were dropped (for arousal: pronouns,
-  word-embedding components, audience cues). English and French speeches share the same target distributions (a
+  word-vector arousal, audience cues). English and French speeches share the same target distributions (a
   coach), so every part is standardised within language.
 - *What mattered.* Valence: a text model trained from scratch on frequent words (no pre-trained parts) with a
   ceremony vs conflict cue score (bundle r 0.28, mostly these two); questions, length, word meaning, dominance (0.15);
-  thanks, politeness, cooperation vs confrontation (0.12); negation and French framing (0.08). Arousal: "!" content
+  thanks, politeness, cooperation vs confrontation (0.12); negation and own-language framing (0.08). Arousal: "!" content
   (our small model of which content goes with "!"), confrontation and extreme words (0.25), then that group
   re-weighted toward "!" content (0.25); length, questions, context cues (0.11). Second round: procedural
   boilerplate read as neutral (valence 0.16), a text model of our arousal score (0.09), own cue lists and masked-word
   models (0.03-0.08); sitting mood nothing (0.02).
-- *Result.* The plain lexicon mean, a common baseline, scores 0.27 (valence) and 0.13 (arousal) on the interim
-  board; our final model F4 scores 0.60 and 0.70, as predicted (0.597, 0.692; F3 0.57, 0.68). External word lists
+- *Result.* Many teams' early score, likely the plain lexicon mean, was 0.27 (valence) and 0.13 (arousal);
+  our final model F4 scores 0.60 and 0.70, as predicted (0.597, 0.692; F3 0.57, 0.68). External word lists
   were left out (licence).
 
 *Task 2 methods.* Per parliament, OLS of the score (in SD of that parliament's own speech-level score) on year, adding
@@ -101,9 +101,9 @@ run takes 31 s at 4,880 MB (est. 0.060 Wh) after a one-off lexicon recovery (543
  Task 2 reruns in about 1 minute after a 10-minute tagging step.
 
 *Robust.* Year-clustered CIs, year (cluster) bootstrap, placebo dates and the specification curve. T0 and T1 are
-near-duplicates (r about 0.95), so their agreement is not independent. With our final Task 1 model F4 as the score (CCC 0.60 /
+near-duplicates (r 0.98 to 1.00), so their agreement is not independent. With our final Task 1 model F4 as the score (CCC 0.60 /
 0.70, r 0.4 to 0.7 with T0), the Commons rise stays (+0.10, CI above 0 in every specification), topics explain almost
-none of it, and the smaller rises elsewhere vanish (every CI includes 0): only the UK rise is robust to the score.
+none of it, and the smaller rises elsewhere vanish (main-model CIs include 0): only the UK rise is robust to the score.
 
 *Fair.* Translation, lexicon and length differ, so no raw level is compared across parliaments: every effect is in
 SD of the parliament's own score. Valence relates to non-lexicon cues (thanks, negation, framing) with the expected
@@ -180,12 +180,12 @@ information rises fastest in the Commons (+0.208) and is first or second in all 
 (ITS) pass placebo p < 0.05, about 3 expected by chance for each (fewer independent tests, as T0 and T1 are near-duplicates); all are in US
 Congress. No arousal jump at ChatGPT on either. The strongest signal, a US valence drop after Dec 2022 (−0.24 SD,
 p = 0.004), coincides with the start of the 118th Congress and matches a recurring new-Congress reset, so we do not
-attribute it to ChatGPT. "LLM-style language" ("unwavering", "testament", "fostering", etc.) does rise in Congress: 18.9 %
-[17.3, 20.5] of substantive rows in 2024H1 (n = 2,038) against a projected 10.9 % [8.5, 13.2], mostly in ceremonial
+attribute it to ChatGPT. "LLM-style language" ("delve", "underscore", "showcase", etc.) does rise in Congress: 18.9 %
+[17.3, 20.5] of substantive rows in 2024H1 (n = 2,038) against a projected 10.8 % [8.5, 13.2], mostly in ceremonial
 tributes; no excess in the Assemblée or Sénat. Not proof of LLM-written speech: people now also say these words.
 
 *Limits.* (1) No labels: the scores are unvalidated against human ratings (gold set on hold). F4 is tuned on the
-interim board (20 valence and 19 arousal uploads; the final ranking uses another subset); it passes every gate but fails 3 of 18 minimal pairs. (2) The lexicon is
+interim board (17 scored uploads per target; final ranking on another subset); it passes every gate but fails 3 of 18 minimal pairs. (2) The lexicon is
 English; French and Italian are scored through a translation, so arousal comparisons across languages are weak.
 (3) Topic tags are dictionaries covering 29-43 % of substantive rows; their precision (67 % loose, 78 % strict) was
 spot-checked by an AI assistant (human re-read pending), so topic's part may be understated. (4) Texts are
@@ -198,7 +198,6 @@ lexicons; speaker metadata; audio for arousal (Cochrane et al. 2022).
 #text(7pt)[*References.* Mohammad 2025, NRC VAD Lexicon v2, _arXiv_ 2503.23547; Lin 1989,
 CCC, _Biometrics_; Warriner et al. 2013, _Behav. Res. Methods_; Hutto & Gilbert
 2014, VADER, _ICWSM_; Gelbach 2016, _J. Labor Econ._; Kitagawa 1955, _JASA_; Simonsohn, Simmons & Nelson 2020, _Nat.
-Hum. Behav._; Lorenzo-Seva & ten Berge 2006, _Methodology_; Kobak et al. 2025, _Sci. Adv._; Rheault et al. 2016, _PLOS
-ONE_; Gennaro & Ash 2022, _Econ. J._; Osnabrügge, Hobolt & Rodon 2021, _APSR_; Cochrane et al. 2022, _Pol. Comm._;
+Hum. Behav._; Lorenzo-Seva & ten Berge 2006, _Methodology_; Kobak et al. 2025, _Sci. Adv._; Mohammad 2018, NRC VAD, _ACL_; Cochrane et al. 2022, _Pol. Comm._;
 Algan, Renault & Subtil 2025, _La Fièvre parlementaire_, CEPREMAP/OBE note 2025-01. Code:
 #tbd[code link].]

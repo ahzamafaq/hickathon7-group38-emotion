@@ -4,70 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emotion in Parliaments</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230B3C6B'/%3E%3Cpath d='M2 12 L6 8 L9 10 L14 4' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%238b1e1e'/%3E%3Cpath d='M2 12 L6 8 L9 10 L14 4' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <meta name="description" content="Hi!ckathon #7, Group 38: is the rise of emotion in parliamentary speech real once topic, length and transcript changes are taken out? Explore emotion by theme, year and parliament.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap">
 <style>
+/* Printed parliamentary record: warm paper, black ink, one oxblood accent, ruled lines instead of boxes. */
 :root{
-  --bg:#fbfaf7; --fg:#1b1b1f; --muted:#55555f; --card:#ffffff; --line:#dcdad2; --accent:#0B3C6B; --tbd:#B3261E; --tbdbg:#fdecea;
-  --chip:#eef2f7;
+  color-scheme: light;
+  --bg:#f6f2e9; --fg:#1a1712; --muted:#5d574b; --card:#f6f2e9; --panel:#eee8da; --line:#cfc6b2; --ink:#1a1712;
+  --accent:#8b1e1e; --tbd:#a3261c; --tbdbg:#f6dcd6; --chip:transparent;
   /* one colour per parliament, same as our figures, the paper and the video (colour-blind safe) */
   --assemblee:#0072B2; --senat:#009E73; --uk_commons:#D55E00; --us_congress:#CC79A7; --italy:#8C6D1F;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#15161a;--fg:#ececf0;--muted:#a9a9b5;--card:#1e2026;--line:#34363e;--accent:#8cc0ff;--tbdbg:#3a1d1b;--tbd:#ff8a80;--chip:#262a33}
-}
-:root[data-theme="dark"]{--bg:#15161a;--fg:#ececf0;--muted:#a9a9b5;--card:#1e2026;--line:#34363e;--accent:#8cc0ff;--tbdbg:#3a1d1b;--tbd:#ff8a80;--chip:#262a33}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Georgia,"Times New Roman",serif}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header.top{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
-nav{display:flex;gap:16px;flex-wrap:wrap;padding:10px 0;font:14px system-ui,sans-serif}
-nav a{color:var(--accent);text-decoration:none}
-nav a:hover{text-decoration:underline}
-.hero{padding:40px 0 26px}
-.eyebrow{font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:.3em 0 .4em;color:var(--accent)}
-.answer{font-size:clamp(19px,2.8vw,24px);line-height:1.42;max-width:880px;margin:0 0 .6em}
-.answer-more{max-width:880px;font-size:17px;margin:0}
-.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:22px 0 4px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:system-ui,sans-serif}
-.kpi b{display:block;font-size:24px;color:var(--accent)}
-.kpi span{font-size:13px;color:var(--muted)}
-h2{font-size:26px;margin:0 0 .5em;color:var(--accent)}
-section{padding:30px 0;border-top:1px solid var(--line)}
-.tbd{color:var(--tbd);background:var(--tbdbg);font-weight:700;padding:0 4px;border-radius:3px;font-family:system-ui,sans-serif;font-size:.9em}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
-.card h3{margin:.1em 0 .4em;font-size:20px;line-height:1.3}
-.card .num{font:700 12px system-ui,sans-serif;color:var(--muted);letter-spacing:.06em}
-.card p{margin:.3em 0 .6em}
-.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin:8px 0 6px;font:14px system-ui,sans-serif}
-.controls label{display:flex;flex-direction:column;gap:3px;color:var(--muted)}
-.controls label.inline{flex-direction:row;align-items:center;gap:6px}
-select,input[type=range]{font:15px system-ui,sans-serif}
-select{padding:6px 8px;border:1px solid #999;border-radius:6px;background:var(--card);color:var(--fg);max-width:100%}
-input[type=range]{width:240px;max-width:100%}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:14px system-ui,sans-serif;margin:6px 0}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 var(--serif);font-variant-numeric:lining-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+header.top{background:var(--bg);border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:5}
+nav{display:flex;gap:22px;flex-wrap:wrap;padding:9px 0;font:500 13px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.hero{padding:44px 0 28px}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(32px,5.4vw,54px)/1.08 var(--serif);letter-spacing:-.01em;margin:.35em 0 .45em;color:var(--ink);max-width:22ch;text-wrap:balance}
+.answer{font-size:clamp(20px,2.6vw,25px);line-height:1.42;max-width:44em;margin:0 0 .7em;font-style:italic}
+.answer-more{max-width:44em;font-size:18px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:30px 0 6px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.kpi{padding:14px 16px 16px;border-left:1px solid var(--line);font-family:var(--sans)}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi b{display:block;font:700 23px/1.2 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums lining-nums;margin-bottom:8px}
+.kpi span{display:block;font-size:13px;line-height:1.45;color:var(--muted)}
+h2{font:700 30px/1.2 var(--serif);margin:0 0 .6em;color:var(--ink)}
+h2::before{content:"";display:block;width:44px;height:3px;background:var(--accent);margin-bottom:14px}
+section{padding:40px 0;border-top:1px solid var(--ink)}
+section,[id]{scroll-margin-top:64px}
+.tbd{color:var(--tbd);background:var(--tbdbg);font-weight:700;padding:0 4px;font-family:var(--sans);font-size:.9em}
+.grid{display:grid;gap:8px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.card{border-top:1px solid var(--line);padding:16px 0 10px;min-width:0}
+.card h3{margin:.15em 0 .45em;font:700 21px/1.3 var(--serif)}
+.card .num{font:600 11.5px var(--sans);color:var(--accent);letter-spacing:.12em}
+.card p{margin:.3em 0 .7em}
+.controls{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;margin:8px 0 8px;font:14px var(--sans)}
+.controls label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.controls label.inline{flex-direction:row;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:14px}
+select,input[type=range]{font:15px var(--sans)}
+select{padding:6px 8px;border:1px solid var(--ink);border-radius:0;background:var(--bg);color:var(--fg);max-width:100%}
+input[type=range]{width:240px;max-width:100%;accent-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:13.5px var(--sans);margin:8px 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend svg{width:34px;height:12px}
 .plot{width:100%;min-height:320px}
-.plots{display:grid;gap:14px;grid-template-columns:1fr}
+.plots{display:grid;gap:18px;grid-template-columns:1fr}
 @media(min-width:960px){.plots.two{grid-template-columns:1fr 1fr}}
-.explorer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.note{font:12.5px/1.45 system-ui,sans-serif;color:var(--muted);margin:6px 0 0}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;font:13px system-ui,sans-serif}
-.badge{background:var(--chip);border-radius:999px;padding:3px 10px}
+.explorer{background:var(--panel);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:16px 18px}
+.note{font:12.5px/1.5 var(--sans);color:var(--muted);margin:8px 0 0}
+.badges{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0;font:13.5px var(--sans)}
+.badge{padding:0;border-bottom:1px solid var(--line)}
 .badge b{font-weight:700}
-.err{display:none;margin:10px 0;padding:10px;border:1px solid var(--tbd);background:var(--tbdbg);font:14px system-ui,sans-serif}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.steps li{counter-increment:s;padding-left:46px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif}
-.btn{display:inline-block;padding:10px 16px;border:2px solid var(--accent);border-radius:8px;color:var(--accent);text-decoration:none;font:600 15px system-ui,sans-serif;margin:4px 8px 4px 0}
-.btn:hover{background:var(--accent);color:var(--bg)}
-.limits{background:var(--card);border-left:4px solid var(--tbd);padding:10px 14px;border-radius:6px}
-footer{padding:28px 0 50px;border-top:1px solid var(--line);font:14px/1.5 system-ui,sans-serif;color:var(--muted)}
+.err{display:none;margin:10px 0;padding:10px;border:1px solid var(--tbd);background:var(--tbdbg);font:14px var(--sans)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:16px;max-width:46em}
+.steps li{counter-increment:s;padding-left:48px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-4px;font:700 30px/1 var(--serif);color:var(--accent);font-variant-numeric:lining-nums}
+.btn{display:inline-block;padding:10px 18px;border:1px solid var(--ink);border-radius:0;color:var(--ink);text-decoration:none;font:600 14px var(--sans);letter-spacing:.03em;margin:4px 10px 4px 0}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.limits{border-left:3px solid var(--accent);padding:4px 0 4px 18px;max-width:52em}
+footer{padding:30px 0 54px;border-top:4px solid var(--ink);font:14px/1.55 var(--sans);color:var(--muted)}
 footer a{color:var(--accent)}
+a{color:var(--accent)}
+@media(max-width:600px){.kpi{border-left:0;padding-left:0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0}}
 </style>
 </head>
 <body>
@@ -82,13 +89,13 @@ footer a{color:var(--accent)}
   <p class="answer">Emotional intensity rises clearly only in the UK Commons. Elsewhere the rise is small and fragile, and topics explain almost none of it.</p>
   <p class="answer-more">Emotional intensity in parliamentary speech rises clearly and robustly only in the UK Commons (about +0.11 SD per decade since 1988). In the US Congress, the French Sénat and the Assemblée nationale the rise is small and fragile: it depends on who speaks, on the period, on which speeches are counted or on how transcript-format breaks are handled. Changes in topic mix explain almost none of it anywhere. The measure behaves alike across languages for valence, much less for arousal.</p>
   <div class="kpis">
-    <div class="kpi"><b>1,242,708</b><span>speeches from the Assemblée, Sénat, UK Commons and US Congress, plus 438,394 Italian speeches analysed separately</span></div>
+    <div class="kpi"><b>1,242,708</b><span>speech turns (transcript rows) from the Assemblée, Sénat, UK Commons and US Congress, plus 438,394 Italian rows analysed separately</span></div>
     <div class="kpi"><b>25.9 % to 38.5 %</b><span>share of high-intensity speeches in the UK Commons, 1988 to 2019 (+0.109 SD per decade after controls [95 % CI +0.102, +0.116], n = 264,282)</span></div>
-    <div class="kpi"><b>0.02 SD / decade at most</b><span>the part of the rise explained by topic mix, in every parliament (at most about 15 % of a raw trend)</span></div>
+    <div class="kpi"><b>0.02 SD / decade at most</b><span>the part of the rise explained by topic mix, in every parliament (at most about 16 % of a raw trend in the four main ones)</span></div>
     <div class="kpi"><b>100 % of 192</b><span>analysis variants (our two scores) in which the UK rise stays above zero; 50-63 % in the other three parliaments</span></div>
-    <div class="kpi"><b>0.60 / 0.70</b><span>Task 1: concordance (CCC) of our valence / arousal scores with the organisers' hidden scores, interim leaderboard, no labels used (plain lexicon: 0.27 / 0.13)</span></div>
+    <div class="kpi"><b>0.60 / 0.70</b><span>Task 1: concordance (CCC) of our valence / arousal scores with the organisers' hidden scores, interim leaderboard, no labels, tuned with leaderboard uploads (many teams' early score, likely the plain lexicon: 0.27 / 0.13)</span></div>
   </div>
-  <p class="note">SD = one standard deviation of the parliament's own speech-level score. All trends are for substantive speeches (at least 20 words, not a procedural formula). No human labels exist for these speeches: every number describes how our scores move, not how accurate they are.</p>
+  <p class="note">SD = one standard deviation of the parliament's own speech-level score. All main trends are for substantive speeches (at least 20 words, not a procedural formula). We have no human labels for these speeches: apart from the Task 1 concordance, every number describes how our scores move, not how accurate they are.</p>
 </div>
 
 <section id="findings">
@@ -96,7 +103,7 @@ footer a{color:var(--accent)}
   <div class="grid">
     <article class="card" id="card-f1"><div class="num">FINDING 1</div>
       <h3>A clear, robust rise in emotional intensity only in the UK Commons</h3>
-      <p>After speech length, topic, lexicon coverage and transcript-format era are taken out, the Commons arousal slope is +0.109 [+0.102, +0.116] SD per decade (T0). It is already there in 1988-2009 (+0.092 [+0.076, +0.109]) and holds in every analysis variant; UK valence rises only after 2010. Elsewhere the slopes are smaller (Congress +0.064, Sénat +0.054) or rest on format corrections (Assemblée +0.120, see Finding 2). Small: over 31 years the Commons moves by about a third of an SD. Italy is not interpretable as a trend. With our final Task 1 model F4 as the score instead (leaderboard concordance 0.60 / 0.70), the Commons rise stays (+0.104 [+0.094, +0.113], above 0 in every specification) and the smaller rises elsewhere vanish (every interval includes 0), so only the UK rise is robust to the choice of score.</p>
+      <p>After speech length, topic, lexicon coverage and transcript-format era are taken out, the Commons arousal slope is +0.109 [+0.102, +0.116] SD per decade (T0). It is already there in 1988-2009 (+0.092 [+0.076, +0.109]) and holds in every analysis variant; UK valence rises only after 2010. Elsewhere the slopes are smaller (Congress +0.064, Sénat +0.054) or rest on format corrections (Assemblée +0.120, see Finding 2). Small: over 31 years the Commons moves by about a third of an SD. Italy is not interpretable as a trend. With our final Task 1 model F4 as the score instead (leaderboard concordance 0.60 / 0.70), the Commons rise stays (+0.104 [+0.094, +0.113], above 0 in every specification) and the smaller rises elsewhere vanish in the main model (every interval includes 0), so only the UK rise is robust to the choice of score.</p>
       <div class="controls">
         <label>Measure<select id="f1-out"><option value="A">arousal (intensity)</option><option value="V">valence (pleasantness)</option></select></label>
         <label>Score<select id="f1-ver"><option value="T1">T1 (our lexicon score)</option><option value="T0">T0 (lexicon means)</option></select></label>
@@ -108,7 +115,7 @@ footer a{color:var(--accent)}
 
     <article class="card" id="card-f9"><div class="num">FINDING 2</div>
       <h3>Elsewhere small and fragile: the Assemblée is flat, then steps up in 2022</h3>
-      <p>Without format corrections, Assemblée arousal is flat from 2007 to 2021 (+0.022 [&minus;0.013, +0.057] SD per decade), then steps up in 2022-23 (+0.17 SD) with the new legislature. Its share of high-intensity speeches per legislature: 25.0 %, 23.6 %, 24.9 %, then 31.4 % (2022-24). A steady rise appears only if the mid-2013 drop is treated as a transcript artefact. In the US the rise comes from who speaks (within the same speakers +0.017 [&minus;0.007, +0.042]; removing speaker names from the text leaves +0.057 [+0.037, +0.077]); in the Sénat it lies before 2007 (2007-2019: +0.009 [&minus;0.034, +0.051]). Counting all rows instead of substantive speeches, the US and Assemblée slopes are about 0, while the Sénat rise is larger.</p>
+      <p>Without format corrections, Assemblée arousal is flat from 2007 to 2021 (+0.022 [&minus;0.013, +0.057] SD per decade), then steps up in 2022-23 (yearly level about +0.17 SD) with the new legislature. Its share of high-intensity speeches per legislature: 25.0 %, 23.6 %, 24.9 %, then 31.4 % (2022-24). A steady rise appears only if the mid-2013 drop is treated as a transcript artefact. In the US the rise comes from who speaks (within the same speakers +0.017 [&minus;0.007, +0.042]; removing speaker names from the text leaves +0.057 [+0.037, +0.077]); in the Sénat it lies before 2007 (2007-2019: +0.009 [&minus;0.034, +0.051]). Counting all rows instead of substantive speeches, the US and Assemblée slopes are about 0, while the Sénat rise is larger.</p>
       <div class="controls">
         <label>Measure<select id="f9-out"><option value="A">arousal (intensity)</option><option value="V">valence (pleasantness)</option></select></label>
       </div>
@@ -119,7 +126,7 @@ footer a{color:var(--accent)}
 
     <article class="card" id="card-f2"><div class="num">FINDING 3</div>
       <h3>Topic mix explains almost none of the rise</h3>
-      <p>Changes in what parliaments debate explain a small part: at most 0.02 SD per decade anywhere, at most about 15 % of a raw trend, as measured by the 10 provided topic dictionaries. Speech length explains +0.032 of the US raw +0.117; in the Commons, +0.304 of a +0.325 SD rise (1988-93 to 2014-19) happens within topic-by-length cells. In the Assemblée the transcript-format eras matter most.</p>
+      <p>Changes in what parliaments debate explain a small part: at most 0.02 SD per decade anywhere, at most about 16 % of a raw trend in the four main parliaments, as measured by the 10 provided topic dictionaries. Speech length explains +0.032 of the US raw +0.117; in the Commons, +0.304 of a +0.325 SD rise (1988-93 to 2014-19) happens within topic-by-length cells. In the Assemblée the transcript-format eras matter most.</p>
       <div class="controls">
         <label>Measure<select id="f2-out"><option value="A">arousal</option><option value="V">valence</option></select></label>
         <label>Score<select id="f2-ver"><option value="T1">T1</option><option value="T0">T0</option></select></label>
@@ -145,7 +152,7 @@ footer a{color:var(--accent)}
 
     <article class="card" id="card-f4"><div class="num">FINDING 5</div>
       <h3>Defence is the most arousing topic everywhere; immigration is negative everywhere</h3>
-      <p>International &amp; defence is the most arousing topic in every parliament (T1: +0.41 to +0.59 SD). Immigration &amp; asylum is negative everywhere (&minus;0.15 to &minus;0.35 SD) and the most negative topic in both French chambers; public finances is the most negative in the UK (&minus;0.27) and the US (&minus;0.50). Within topics, the arousal trend's point estimate is positive in all 44 theme-parliament cells, with the CI above 0 in 35 (4 of 11 in the Assemblée). Digital, AI &amp; information rises fastest in the Commons (+0.208 SD per decade) and is first or second in all four parliaments.</p>
+      <p>International &amp; defence is the most arousing topic in every parliament (T1: +0.41 to +0.59 SD). Immigration &amp; asylum is negative everywhere (&minus;0.15 to &minus;0.35 SD) and the most negative topic in both French chambers; public finances is the most negative in the UK (&minus;0.27) and the US (&minus;0.50). Within topics, the arousal trend's point estimate is positive in all 44 theme-parliament cells, with the CI above 0 in 35 (4 of 11 in the Assemblée). Digital, AI &amp; information has the highest point estimate in the Commons (+0.208 SD per decade; its CI overlaps Health's) and is first or second in all four parliaments.</p>
       <div class="controls">
         <label>Measure<select id="f4-out"><option value="A">arousal</option><option value="V">valence</option></select></label>
         <label>Score<select id="f4-ver"><option value="T1">T1</option><option value="T0">T0</option></select></label>
@@ -169,14 +176,14 @@ footer a{color:var(--accent)}
 
     <article class="card" id="card-f6"><div class="num">FINDING 7 &middot; GENERATIVE AI</div>
       <h3>"LLM-style language" rises in the US Congress in 2024; emotion shows no ChatGPT jump</h3>
-      <p>Words typical of AI writing ("unwavering", "testament", "fostering", etc.) appear in 18.9 % [17.3, 20.5] of US substantive speeches in 2024H1 (n = 2,038), against 10.9 % [8.5, 13.2] projected from the 2017-22 trend, mostly in ceremonial tributes. No excess in the Assemblée or Sénat. This is LLM-style language, not proof of LLM-written speech: people now also say these words.</p>
+      <p>Words often linked to AI writing ("delve", "underscore", "showcase", etc.) appear in 18.9 % [17.3, 20.5] of US substantive speeches in 2024H1 (n = 2,038), against 10.8 % [8.5, 13.2] projected from the 2017-22 trend, mostly in ceremonial tributes. No excess in the Assemblée or Sénat. This is LLM-style language, not proof of LLM-written speech: people now also say these words.</p>
       <p>Emotion itself: two event statistics, 124 tests; 1 of 64 (12-month difference) and 6 of 60 (interrupted time series) pass placebo p &lt; 0.05, about 3 expected by chance for each, all in US Congress. No arousal jump at ChatGPT on either. The strongest signal, a US valence drop after Dec 2022 (&minus;0.24 SD, p = 0.004), coincides with the start of the 118th Congress and matches a recurring new-Congress reset, so we do not attribute it to ChatGPT.</p>
       <div class="controls">
         <label>Parliament<select id="f6-src"><option value="us_congress">Congress (US)</option><option value="assemblee">Assemblée (FR)</option><option value="senat">Sénat (FR)</option></select></label>
       </div>
       <div id="f6-plot" class="plot" role="img" aria-label="Share of speeches with LLM-style marker words"></div>
       <div id="f6-err" class="err" role="alert"></div>
-      <p class="note">Share of substantive speeches with at least 1 marker word chosen in advance (50 English, 40 French), standardised to the 2017-22 length mix. Grey band: linear trend fitted on 2017H1 to 2022H1 and projected, 95 % band. The French list is our own and unvalidated. <span data-status="llm"></span></p>
+      <p class="note">Share of substantive speeches with at least 1 marker word chosen in advance (50 English, 40 French), standardised to the 2017-22 length mix. Grey band: linear trend fitted on 2017H1 to 2022H1 and projected, 95 % band. Apart from delve, underscore and showcase (Kobak et al. 2025), both lists are our own and unvalidated. <span data-status="llm"></span></p>
     </article>
   </div>
 </section>
@@ -210,11 +217,11 @@ footer a{color:var(--accent)}
 <section id="method">
   <h2>How it works, in plain words</h2>
   <ol class="steps">
-    <li><b>Score every speech from its words.</b> Each word has a value for how pleasant (valence) and how intense (arousal) it feels, from the NRC VAD v2.1 lexicon (Mohammad 2025, rescaled to 0-1 in the provided data). Our scores average these values. They also flip negated words ("not good"), give more weight to strongly emotional words and pull speeches with very few emotional words toward their parliament's average. A third version (T4c) also scores a cleaned text: US speaker names ("Mr. CLAY.") and old French stage directions ("(Applaudissements)") are removed, and long sentences weigh more. The trends on this page use these lexicon scores (T0, T1). No pre-trained AI model and no human labels are used in the scoring.</li>
-    <li><b>Task 1: learn from the leaderboard, without labels.</b> The organisers grade predictions with Lin's concordance correlation (CCC), which rewards the right level and spread as well as the right ranking. We treated each upload as one exact measurement: first of the hidden target's mean and spread (valence about 0.485, sd 0.08; arousal about 0.52, sd 0.085), then of how strongly each family of provided features, made independent of the others, correlates with it. Families that carried signal got that correlation as their weight; the others (for arousal: pronouns, word-embedding components, audience cues) were dropped. For valence, a text model we trained from scratch on frequent words and a ceremony vs conflict score mattered most; for arousal, the content that goes with "!", confrontation and extreme words. A coach told us English and French speeches have the same target distributions, so we standardise each language separately. A second round of uploads added procedural boilerplate read as neutral (valence 0.16), a from-scratch text model of our arousal score (0.09), and our own cue lists and masked-word text models (0.03 to 0.08); the mood of the sitting added nothing. Our final model F4 scores 0.60 (valence) and 0.70 (arousal) on the interim leaderboard (F3, before the second round: 0.57 and 0.68), up from 0.27 and 0.13 for the plain lexicon mean, as predicted from our earlier uploads. A score from external word lists was left out because their licence forbids redistribution (it cost about 0.01).</li>
+    <li><b>Score every speech from its words.</b> Each word has a value for how pleasant (valence) and how intense (arousal) it feels, from the NRC VAD v2.1 lexicon (Mohammad 2025, rescaled to 0-1 in the provided data). Our scores average these values. They also flip negated words ("not good"), give more weight to strongly emotional words and pull speeches with very few emotional words toward their parliament's average. A third version (T4c) also scores a cleaned text: US speaker names ("Mr. CLAY.") and old French stage directions ("(Applaudissements)") are removed, and long sentences weigh more. The main trends on this page use these lexicon scores (T0, T1). We run no pre-trained AI model and use no labelled speeches; the organisers' GloVe columns are used as given.</li>
+    <li><b>Task 1: learn from the leaderboard, without labels.</b> The organisers grade predictions with Lin's concordance correlation (CCC), which rewards the right level and spread as well as a close linear match. We treated each upload as one measurement: first of the hidden target's mean and spread (valence about 0.485, sd 0.08; arousal about 0.52, sd 0.083), then of how strongly each family of provided features, made independent of the others, correlates with it. Each measured family or group of families got its correlation as its weight; the others (for arousal: pronouns, word-embedding components, audience cues) were dropped. For valence, a text model we trained from scratch on frequent words and a ceremony vs conflict score were the largest of the parts we added; for arousal, the content that goes with "!", confrontation and extreme words. A coach told us English and French speeches have the same target distributions, so we standardise each language separately. A second round of uploads added procedural boilerplate read as neutral (valence 0.16), a from-scratch text model of our arousal score (0.09), and our own cue lists and masked-word text models (0.03 to 0.08); the mood of the sitting added almost nothing (0.02). Our final model F4 scores 0.60 (valence) and 0.70 (arousal) on the interim leaderboard (F3, before the second round: 0.57 and 0.68), up from many teams' early 0.27 and 0.13 (likely the plain lexicon mean), as predicted from our earlier uploads. A score from external word lists was left out because their licence forbids redistribution (it cost about 0.01).</li>
     <li><b>Clean what is not speech.</b> We keep "substantive" speeches (at least 20 words, not a procedural formula such as "La parole est à ..."), strip the "Mr./Ms. NAME." prefix of US rows before tagging topics, and mark the transcript-format changes (Assemblée 2013 and 2021; Italy 2013 and 2018). With all rows instead, the US and Assemblée slopes are about 0, while the Sénat rise is larger.</li>
-    <li><b>Compare each parliament with itself.</b> Machine-translated word values, different speech lengths and the French "!" convention make raw levels incomparable across countries, so every result is in standard deviations of that parliament's own speeches.</li>
-    <li><b>Take out topic, length and format, then try every reasonable alternative.</b> We measure how much of each trend is explained by topic, length, coverage and format era (Gelbach decomposition), and re-run it 4,536 ways (specification curve).</li>
+    <li><b>Compare each parliament with itself.</b> Machine-translated word values, different speech lengths and the French "!" convention make raw levels incomparable across countries, so every emotion score is in standard deviations of that parliament's own speeches.</li>
+    <li><b>Take out topic, length and format, then try every reasonable alternative.</b> We measure how much of each trend is explained by topic, length, coverage and format era (Gelbach decomposition), and re-run each trend 320 to 600 ways (4,536 in all; specification curve).</li>
     <li><b>Light and checkable.</b> Everything runs on one laptop CPU. T4c covers every speech in 31 seconds (after a one-off 9-minute lexicon recovery); the whole notebook runs the 10,000-row live check in about 20 seconds.</li>
   </ol>
 </section>
@@ -222,7 +229,7 @@ footer a{color:var(--accent)}
 <section id="limits">
   <h2>Limits, honestly</h2>
   <div class="limits">
-    <p><b>No human has rated these speeches.</b> Our scores are unvalidated against human judgement; they describe emotional word use. The Task 1 weights, level and spread were tuned on the interim leaderboard (20 valence and 19 arousal uploads), and the final ranking uses another part of the test set, so part of the gain may not carry over; the final model passes all our own sanity checks but fails 3 of 18 minimal pairs. The lexicon is English, so French and Italian are scored through a machine translation, and arousal comparisons across languages are weak. All trends are measured on substantive speeches (at least 20 words, not procedural); with all rows, the US and Assemblée slopes are about 0. Topic tags are dictionary-based and cover 29-43 % of substantive speeches; their precision (67-78 %) was spot-checked by an AI assistant, and a human re-read is pending. Speeches longer than about 400 words are absent from the data; UK data end in 2019, Italy in 2022. Confidence intervals are not corrected for multiple looks. All results are associations, not causes.</p>
+    <p><b>We have no human ratings of these speeches.</b> Our scores are unvalidated against human judgement; they describe emotional word use. The Task 1 weights, level and spread were tuned on the interim leaderboard (17 scored uploads per target), and the final ranking uses another part of the test set, so part of the gain may not carry over; the final model passes the three gates of our sanity checks but fails 3 of 18 minimal pairs. The lexicon is English, so French and Italian are scored through a machine translation, and arousal comparisons across languages are weak. All trends are measured on substantive speeches (at least 20 words, not procedural); with all rows, the US and Assemblée slopes are about 0. Topic tags are dictionary-based and cover 29-43 % of substantive speeches; their precision (67-78 %) was spot-checked by an AI assistant, and a human re-read is pending. Speeches longer than about 400 words are absent from the data; UK data end in 2019, Italy in 2022. Confidence intervals are not corrected for multiple looks. All results are associations, not causes.</p>
   </div>
 </section>
 
