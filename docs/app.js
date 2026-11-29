@@ -47,7 +47,7 @@
       var s = sl[p], st = STYLE[p];
       return { x: pts.map(function (r) { return r.year; }), y: pts.map(function (r) { return r.z_adj; }),
         customdata: pts.map(function (r) { return r.n; }), mode: 'lines+markers', type: 'scatter',
-        name: NAME[p] + (s ? '  ' + fmt(s.slope_sd) + ' [' + fmt(s.sd_lo) + ', ' + fmt(s.sd_hi) + ']' : ''),
+        name: NAME[p] + (s ? '  ' + fmt(s.slope_sd) : ''),
         opacity: p === 'italy' ? 0.6 : 1,
         line: { color: st.color, dash: st.dash, width: p === 'italy' ? 1.5 : 2.5 },
         marker: { symbol: st.symbol, size: 5, color: st.color },
@@ -385,7 +385,7 @@
         box.classList.toggle('nodata', !c);
         if (c) {
           el('ch-num-' + id).innerHTML = '<b>' + c.lit + '</b> of 100 speeches high-intensity in ' + year;
-          el('ch-meta-' + id).innerHTML = 'share ' + pc(c.share) + ' % [' + pc(c.lo) + ', ' + pc(c.hi) + '], <span class="nowrap">n = ' + c.n.toLocaleString('en') + ';</span> <span class="nowrap">base years ' + c.base + '</span>';
+          el('ch-meta-' + id).innerHTML = 'share ' + pc(c.share) + ' %, <span class="nowrap">n = ' + c.n.toLocaleString('en') + ';</span> <span class="nowrap">base years ' + c.base + '</span>';
           svg.setAttribute('aria-label', CH_NAME[p] + ', ' + year + ': ' + c.lit + ' of 100 speeches high-intensity (share ' + pc(c.share) + ' %)');
         } else {
           var sp = chamberSpan(rows, p);

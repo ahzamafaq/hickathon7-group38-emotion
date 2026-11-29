@@ -124,12 +124,12 @@ a{color:var(--accent)}
   <p class="answer-more">Emotional intensity in parliamentary speech rises clearly and robustly only in the UK Commons (about +0.11 SD per decade since 1988). In the US Congress, the French Sénat and the Assemblée nationale the rise is small and fragile: it depends on who speaks, on the period, on which speeches are counted or on how transcript-format breaks are handled. Changes in topic mix explain almost none of it anywhere. The measure behaves alike across languages for valence, much less for arousal.</p>
   <div class="kpis">
     <div class="kpi"><b>1,242,708</b><span>speech turns (transcript rows) from the Assemblée, Sénat, UK Commons and US Congress, plus 438,394 Italian rows analysed separately</span></div>
-    <div class="kpi"><b>25.9 % to 38.5 %</b><span>share of high-intensity speeches in the UK Commons, 1988 to 2019 (+0.109 SD per decade after controls [95 % CI +0.102, +0.116], n = 264,282)</span></div>
+    <div class="kpi"><b>25.9 % to 38.5 %</b><span>share of high-intensity speeches in the UK Commons, 1988 to 2019 (+0.109 SD per decade after controls, n = 264,282)</span></div>
     <div class="kpi"><b>0.02 SD / decade at most</b><span>the part of the rise explained by topic mix, in every parliament (at most about 16 % of a raw trend in the four main ones)</span></div>
     <div class="kpi"><b>100 % of 192</b><span>analysis variants (our two scores) in which the UK rise stays above zero; 50-63 % in the other three parliaments</span></div>
     <div class="kpi"><b>0.60 / 0.70</b><span>Task 1: concordance (CCC) of our valence / arousal scores with the organisers' hidden scores, interim leaderboard, no labels, tuned with leaderboard uploads (many teams' early score, likely the plain lexicon: 0.27 / 0.13)</span></div>
   </div>
-  <p class="note">SD = one standard deviation of the parliament's own speech-level score. All main trends are for substantive speeches (at least 20 words, not a procedural formula). We have no human labels for these speeches: apart from the Task 1 concordance, every number describes how our scores move, not how accurate they are.</p>
+  <p class="note">SD = one standard deviation of the parliament's own speech-level score. All main trends are for substantive speeches (at least 20 words, not a procedural formula). We have no human labels for these speeches: apart from the Task 1 concordance, every number describes how our scores move, not how accurate they are. Numbers are point estimates; the paper gives the 95 % confidence interval of each.</p>
 </div>
 
 <section id="chamber">
@@ -202,19 +202,19 @@ a{color:var(--accent)}
   <div class="grid">
     <article class="card" id="card-f1"><div class="num">FINDING 1</div>
       <h3>A clear, robust rise in emotional intensity only in the UK Commons</h3>
-      <p>After speech length, topic, lexicon coverage and transcript-format era are taken out, the Commons arousal slope is +0.109 [+0.102, +0.116] SD per decade (T0). It is already there in 1988-2009 (+0.092 [+0.076, +0.109]) and holds in every analysis variant; UK valence rises only after 2010. Elsewhere the slopes are smaller (Congress +0.064, Sénat +0.054) or rest on format corrections (Assemblée +0.120, see Finding 2). Small: over 31 years the Commons moves by about a third of an SD. Italy is not interpretable as a trend. With our final Task 1 model F4 as the score instead (leaderboard concordance 0.60 / 0.70), the Commons rise stays (+0.104 [+0.094, +0.113], above 0 in every specification) and the smaller rises elsewhere vanish in the main model (every interval includes 0), so only the UK rise is robust to the choice of score.</p>
+      <p>After speech length, topic, lexicon coverage and transcript-format era are taken out, the Commons arousal slope is +0.109 SD per decade (T0). It is already there in 1988-2009 (+0.092) and holds in every analysis variant; UK valence rises only after 2010. Elsewhere the slopes are smaller (Congress +0.064, Sénat +0.054) or rest on format corrections (Assemblée +0.120, see Finding 2). Small: over 31 years the Commons moves by about a third of an SD. Italy is not interpretable as a trend. With our final Task 1 model F4 as the score instead (leaderboard concordance 0.60 / 0.70), the Commons rise stays (+0.104, above 0 in every specification) and the smaller rises elsewhere vanish in the main model (every interval includes 0), so only the UK rise is robust to the choice of score.</p>
       <div class="controls">
         <label>Measure<select id="f1-out"><option value="A">arousal (intensity)</option><option value="V">valence (pleasantness)</option></select></label>
         <label>Score<select id="f1-ver"><option value="T1">T1 (our lexicon score)</option><option value="T0">T0 (lexicon means)</option></select></label>
       </div>
       <div id="f1-plot" class="plot" role="img" aria-label="Emotion by year per parliament, adjusted"></div>
       <div id="f1-err" class="err" role="alert"></div>
-      <p class="note">Yearly means adjusted for length, topic, coverage and format era. Legend: slope in SD per decade [95 % CI clustered by year], main model M4. *Italy: translated text; transcript-format changes in 2013 and 2018. <span data-status="year"></span></p>
+      <p class="note">Yearly means adjusted for length, topic, coverage and format era. Legend: slope in SD per decade, main model M4. *Italy: translated text; transcript-format changes in 2013 and 2018. <span data-status="year"></span></p>
     </article>
 
     <article class="card" id="card-f9"><div class="num">FINDING 2</div>
       <h3>Elsewhere small and fragile: the Assemblée is flat, then steps up in 2022</h3>
-      <p>Without format corrections, Assemblée arousal is flat from 2007 to 2021 (+0.022 [&minus;0.013, +0.057] SD per decade), then steps up in 2022-23 (yearly level about +0.17 SD) with the new legislature. Its share of high-intensity speeches per legislature: 25.0 %, 23.6 %, 24.9 %, then 31.4 % (2022-24). A steady rise appears only if the mid-2013 drop is treated as a transcript artefact. In the US the rise comes from who speaks (within the same speakers +0.017 [&minus;0.007, +0.042]; removing speaker names from the text leaves +0.057 [+0.037, +0.077]); in the Sénat it lies before 2007 (2007-2019: +0.009 [&minus;0.034, +0.051]). Counting all rows instead of substantive speeches, the US and Assemblée slopes are about 0, while the Sénat rise is larger.</p>
+      <p>Without format corrections, Assemblée arousal is flat from 2007 to 2021 (+0.022 SD per decade), then steps up in 2022-23 (yearly level about +0.17 SD) with the new legislature. Its share of high-intensity speeches per legislature: 25.0 %, 23.6 %, 24.9 %, then 31.4 % (2022-24). A steady rise appears only if the mid-2013 drop is treated as a transcript artefact. In the US the rise comes from who speaks (within the same speakers +0.017; removing speaker names from the text leaves +0.057); in the Sénat it lies before 2007 (2007-2019: +0.009). Counting all rows instead of substantive speeches, the US and Assemblée slopes are about 0, while the Sénat rise is larger.</p>
       <div class="controls">
         <label>Measure<select id="f9-out"><option value="A">arousal (intensity)</option><option value="V">valence (pleasantness)</option></select></label>
       </div>
@@ -264,7 +264,7 @@ a{color:var(--accent)}
 
     <article class="card" id="card-f5"><div class="num">FINDING 6 &middot; THEATRICALITY</div>
       <h3>Charged speeches are followed by slightly more "!" interjections in the French chambers</h3>
-      <p>A speech 1 SD more arousing is followed by a short "!" interjection ("Très bien !", "C'est faux !") more often: Sénat +1.06 percentage points [+0.71, +1.41] on a 13.9 % base (n = 99,513); Assemblée +0.76 [+0.52, +1.00] on 10.3 % (n = 91,474). An association, not a cause.</p>
+      <p>A speech 1 SD more arousing is followed by a short "!" interjection ("Très bien !", "C'est faux !") more often: Sénat +1.06 percentage points on a 13.9 % base (n = 99,513); Assemblée +0.76 on 10.3 % (n = 91,474). An association, not a cause.</p>
       <div class="controls">
         <label>Score<select id="f5-ver"><option value="T1">T1</option><option value="T0">T0</option></select></label>
       </div>
@@ -275,7 +275,7 @@ a{color:var(--accent)}
 
     <article class="card" id="card-f6"><div class="num">FINDING 7 &middot; GENERATIVE AI</div>
       <h3>"LLM-style language" rises in the US Congress in 2024; emotion shows no ChatGPT jump</h3>
-      <p>Words often linked to AI writing ("delve", "underscore", "showcase", etc.) appear in 18.9 % [17.3, 20.5] of US substantive speeches in 2024H1 (n = 2,038), against 10.8 % [8.5, 13.2] projected from the 2017-22 trend, mostly in ceremonial tributes. No excess in the Assemblée or Sénat. This is LLM-style language, not proof of LLM-written speech: people now also say these words.</p>
+      <p>Words often linked to AI writing ("delve", "underscore", "showcase", etc.) appear in 18.9 % of US substantive speeches in 2024H1 (n = 2,038), against 10.8 % projected from the 2017-22 trend, mostly in ceremonial tributes. No excess in the Assemblée or Sénat. This is LLM-style language, not proof of LLM-written speech: people now also say these words.</p>
       <p>Emotion itself: two event statistics, 124 tests; 1 of 64 (12-month difference) and 6 of 60 (interrupted time series) pass placebo p &lt; 0.05, about 3 expected by chance for each, all in US Congress. No arousal jump at ChatGPT on either. The strongest signal, a US valence drop after Dec 2022 (&minus;0.24 SD, p = 0.004), coincides with the start of the 118th Congress and matches a recurring new-Congress reset, so we do not attribute it to ChatGPT.</p>
       <div class="controls">
         <label>Parliament<select id="f6-src"><option value="us_congress">Congress (US)</option><option value="assemblee">Assemblée (FR)</option><option value="senat">Sénat (FR)</option></select></label>

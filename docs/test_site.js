@@ -71,7 +71,7 @@ const OUTS = ['A', 'V'], VERS = ['T1', 'T0'], TAGS = ['loose', 'strict'];
 for (const o of OUTS) for (const v of VERS) {
   checkFig(A.buildYear(D.year.rows, D.slopes.rows, o, v), 'year ' + o + v, 100);
   const y = A.buildYear(D.year.rows, D.slopes.rows, o, v);
-  y.data.forEach(t => ok(/\[[+−-]?\d/.test(t.name) || /\[/.test(t.name), 'year legend lacks slope for ' + t.name));
+  y.data.forEach(t => ok(/\s[+−-]?\d\.\d{3}$/.test(t.name) && !/\[/.test(t.name), 'year legend lacks slope (or still has a CI) for ' + t.name));
   checkFig(A.buildGel(D.gel.rows, o, v), 'gel ' + o + v, 20);
   for (const t of TAGS) checkFig(A.buildGaps(D.gaps.rows, o, v, t), 'gaps ' + o + v + t, 50);
 }
