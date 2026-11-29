@@ -68,7 +68,7 @@ the level and spread of the scores count as well as their correlation.
   *T1:* negation flips valence (VADER −0.74), strong words weigh 2, Kelley shrinkage toward the parliament mean (validity:
   NRC v1 vs Warriner, Mohammad 2018), small arousal points for "!", intensifiers and audience cues (16/18).
   *T4c:* T1 plus the change in our own lexicon score once US speaker names and pre-2013 stage directions are removed
-  (word values recovered from the data; 16/18). Other rungs: see the notebook.
+  (word values recovered from the data; 16/18). Other rungs: see our repository.
 - *Each upload as one measurement.* Every leaderboard score is one exact equation about the hidden target. Uploads of
   known shapes at chosen levels first gave its mean and spread (valence about 0.485, sd 0.08; arousal about 0.52,
   sd 0.085). We then grouped the provided columns into families, made each independent of the others and of all

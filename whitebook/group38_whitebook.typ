@@ -31,10 +31,10 @@ and without running any pre-trained AI model, then test whether the rise is stil
 
 == Key findings, with evidence
 + *A clear rise only in the UK.* In the Commons, emotional intensity (arousal) rises by about 0.11 standard deviations
-  (SD) per decade since 1988 [95 % CI +0.102, +0.116; 264,282 speeches]: the share of high-intensity speeches went from
+  (SD) per decade since 1988: the share of high-intensity speeches went from
   25.9 % (1988) to 38.5 % (2019). The rise is already there before 2010 and survives all 192 ways we re-ran the analysis.
 + *Elsewhere small and fragile.* In the US Congress the rise comes from who speaks (within the same speakers: +0.017 SD
-  per decade, CI −0.007 to +0.042) and from longer speeches. In the French Sénat it happened before 2007. In the
+  per decade) and from longer speeches. In the French Sénat it happened before 2007. In the
   Assemblée the tone is flat from 2007 to 2021, then steps up with the 2022 legislature (high-intensity share from 24.9 % to
   31.4 %). Counting every transcript row, not only speeches of 20+ words, the US and Assemblée rises vanish. Italy
   shows no interpretable trend.
@@ -66,7 +66,7 @@ and without running any pre-trained AI model, then test whether the rise is stil
 
 == Real-world use case
 A journalist is about to write "Parliament is angrier than ever". On our website she picks a topic, say immigration,
-drags the year slider and reads each parliament's trend within that topic with its 95 % CI, then checks the
+drags the year slider and reads each parliament's trend within that topic, then checks the
 robustness badge of her parliament. She quotes the controlled number and its uncertainty instead of the raw one.
 - Researchers: one reproducible measure for five parliaments, every number with its sample size and confidence
   interval, and a specification curve that shows which analysis choices matter.
