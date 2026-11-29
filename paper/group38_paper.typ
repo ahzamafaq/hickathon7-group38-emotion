@@ -96,7 +96,7 @@ control sets, 7 samples and 2 windows: 320-600 specifications per parliament and
 difference and interrupted time series (ITS) against placebo dates. Theatricality uses transcript order; generative AI
 uses excess vocabulary with markers fixed in advance (Kobak et al. 2025).
 
-*Frugal.* CPU only, one laptop (Apple M4, 16 GB). The whole notebook runs the 10,000 live-check rows in about 20 s. T4c's full
+*Frugal.* CPU only, one laptop (Apple M4, 16 GB). The whole notebook runs the 10,000 live-check rows in about 15 s. T4c's full
 run takes 31 s at 4,880 MB (est. 0.060 Wh) after a one-off lexicon recovery (543 s, 1.09 Wh). Energy is estimated (Green Algorithms, 5 W per core).
  Task 2 reruns in about 1 minute after a 10-minute tagging step.
 

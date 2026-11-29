@@ -36,8 +36,8 @@ notebooks/   Task 1 notebook (hickathon7_group38.ipynb), its saved parameters (p
 paper/       2-page scientific paper: Typst source, PDF, figure script and figure
 whitebook/   1-page White Book: Typst source, PDF, figure script and figure
 docs/        the website (static page: index.html, app.js, data/, the two PDFs, a Node test)
-src/         scoring code: data cache, T0, T1, the recovered-lexicon methods T4a / T4c (all used by Task 2), the
-             training script of the T6 text student (methods_t6.py; its saved students are in notebooks/params/),
+src/         scoring code: data cache, T0, T1, the recovered-lexicon methods T4a / T4c (all used by Task 2), an
+             earlier text student that the final model does not use (methods_t6.py),
              and the code of the final Task 1 model F (final_model.py, the score functions of our own scores in
              valence_ext.py, arousal_next.py and push2_ext.py, and the build steps listed below)
 analysis/    Task 2 analysis: theme tags, analysis frames, trend models, figure scripts, and the robustness checks
@@ -70,10 +70,10 @@ Environment variables (all optional):
 
 ## Task 1: the notebook
 
-`notebooks/hickathon7_group38.ipynb` runs top to bottom in about 20 seconds with `FULL_RUN = False` (the default):
-it scores the organisers' 10,000-row sample with the saved parameters in `notebooks/params/` (160 MB, most of it the
+`notebooks/hickathon7_group38.ipynb` runs top to bottom in about 15 seconds with `FULL_RUN = False` (the default):
+it scores the organisers' 10,000-row sample with the saved parameters in `notebooks/params/` (135 MB, most of it the
 text students of F4), and section 8 (Evaluation) re-runs preprocessing and inference on those 10,000 rows. The final
-method is F, the feature-weighted model of our upload F4 (section 5.5). The saved outputs in the notebook come from a
+method is F, the feature-weighted model of our upload F4 (section 5.3). The saved outputs in the notebook come from a
 `FULL_RUN = True` run on the full data; its file for the test rows matches our F4 upload to 1e-6.
 
 Live check, in a Python >= 3.11 environment:
@@ -102,7 +102,7 @@ shapes and a language indicator. Its coefficients come from leaderboard measurem
 they cannot be re-fitted from the data alone. The scripts that built them are in `src/` and read and write in
 `$HK_OUT`. In the order we ran them (after the Task 2 steps below, which build the caches and the T4c scores):
 
-1. `src/methods_t6.py`: the T6 scores, one of the input families (10.5 min, 9.9 GB).
+1. `src/methods_t6.py`: an earlier text student, screened as a candidate family and not used by F (10.5 min, 9.9 GB).
 2. `src/feature_families.py`: one direction per family of provided columns, z-scored per language and made
    independent of the known shapes (raw lexicon mean, T4c, PL) and of each other (Gram-Schmidt), with the recipe
    that rebuilds it from the raw columns.
@@ -126,11 +126,11 @@ they cannot be re-fitted from the data alone. The scripts that built them are in
    bundle:<recipe1>,<recipe2>,<recipe3>`); steps 4 and 5 again then give F4.
 
 `src/joint_plan.py` and `src/ccc_plan.py` hold the earlier steps: the target's level and spread from the first
-scores, and the constants of the calibrated blend C5 of the notebook. What these scripts need and this repository
+scores, and the constants of an early calibrated blend (C5, not part of the final notebook). What these scripts need and this repository
 does not contain:
 
 - our upload files (`$HK_OUT/submissions/`) and the leaderboard's scores of them (`$HK_OUT/features/probe_scores.json`
-  and `composite_scores.json`). The scores are listed in the notebook, section 5.5; the upload files are predictions
+  and `composite_scores.json`). The scores are listed in the notebook, section 5.3; the upload files are predictions
   for the organisers' test rows and are not published;
 - the training of the "!" content model and its in-span scale file (`$HK_OUT/signal/`); its 4 trained LightGBM fold
   models are in `notebooks/params/final_features/`;
