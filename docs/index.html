@@ -75,11 +75,45 @@ footer{padding:30px 0 54px;border-top:4px solid var(--ink);font:14px/1.55 var(--
 footer a{color:var(--accent)}
 a{color:var(--accent)}
 @media(max-width:600px){.kpi{border-left:0;padding-left:0;border-top:1px solid var(--line)}.kpi:first-child{border-top:0}}
+
+/* The chamber */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.headline-check{margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.hl-kicker{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.hl-struck{font:700 clamp(26px,4.4vw,46px)/1.15 var(--serif);color:var(--muted);margin:0 0 10px}
+.hl-struck span{text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:.09em}
+.hl-fixed{font:italic clamp(19px,2.4vw,23px)/1.42 var(--serif);max-width:44em;margin:0}
+.ch-intro{max-width:46em;margin:0 0 6px}
+.ch-controls{align-items:center}
+.ch-controls label{flex-direction:row}
+.ch-yearlabel{font:700 30px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums;min-width:3ch;color:var(--ink)}
+.ch-play{margin:0}
+.ch-grid{display:grid;gap:26px 36px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+@media(max-width:980px){.ch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.ch-grid{grid-template-columns:minmax(0,1fr)}}
+.chamber-card{position:relative;border-top:1px solid var(--ink);padding:12px 0 6px;min-width:0}
+.ch-name{display:flex;align-items:center;gap:8px;font:700 19px/1.25 var(--serif);margin:2px 0 8px;padding-right:146px}
+.flag{height:14px;width:auto;flex:none;outline:1px solid rgba(26,23,18,.25)}
+.ch-svg svg{display:block;width:100%;height:auto;max-width:420px}
+.ch-svg .seat{fill:var(--bg);stroke:var(--muted);stroke-width:1}
+.ch-svg .seat.on{fill:var(--accent);stroke:var(--accent)}
+.ch-svg .bench{fill:#2f6b4f;opacity:.14}
+.ch-svg .dais,.ch-svg .table{fill:var(--ink);opacity:.55}
+.ch-svg .table{opacity:.18}
+.ch-svg.nodata .seat{fill:none;stroke:var(--line)}
+@media (prefers-reduced-motion:no-preference){.ch-svg .seat{transition:fill .25s,stroke .25s}}
+.ch-num{font:15px var(--sans);margin:8px 0 2px}
+.ch-num b{font:700 22px var(--serif);color:var(--accent)}
+.ch-meta{font:12.5px/1.45 var(--sans);color:var(--muted);margin:0 0 6px;font-variant-numeric:tabular-nums}
+.ch-reason{font:italic 15.5px/1.45 var(--serif);margin:4px 0 0}
+.stamp{position:absolute;top:10px;right:0;transform:rotate(-6deg);font:700 11px/1.15 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);border:3px double var(--accent);padding:5px 6px;width:136px;text-align:center;opacity:.9;mix-blend-mode:multiply}
+.nowrap{white-space:nowrap}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><nav aria-label="Sections">
-  <a href="#findings">Findings</a><a href="#explorer">Explorer</a><a href="#method">Method</a><a href="#limits">Limits</a><a href="#team">Team</a><a href="#downloads">Paper</a>
+  <a href="#chamber">Chamber</a><a href="#findings">Findings</a><a href="#explorer">Explorer</a><a href="#method">Method</a><a href="#limits">Limits</a><a href="#team">Team</a><a href="#downloads">Paper</a>
 </nav></div></header>
 
 <main class="wrap">
@@ -97,6 +131,71 @@ a{color:var(--accent)}
   </div>
   <p class="note">SD = one standard deviation of the parliament's own speech-level score. All main trends are for substantive speeches (at least 20 words, not a procedural formula). We have no human labels for these speeches: apart from the Task 1 concordance, every number describes how our scores move, not how accurate they are.</p>
 </div>
+
+<section id="chamber">
+  <div class="headline-check">
+    <p class="hl-kicker">A common claim we checked</p>
+    <p class="hl-struck"><span>&ldquo;Politics has never been so emotional&rdquo;</span></p>
+    <p class="hl-fixed">What our data show: emotional intensity rises clearly only in the UK Commons. In the US Congress, Sénat and Assemblée it is small and fragile, and topics explain almost none of it.</p>
+  </div>
+  <h2>The chamber, year by year</h2>
+  <p class="ch-intro">Each chamber has 100 seats. A lit seat is one high-intensity speech in every 100: a speech in the top quarter of that parliament's arousal in its first five years of data. Move the year or press play.</p>
+  <div class="controls ch-controls">
+    <label for="ch-year">Year</label>
+    <input type="range" id="ch-year" min="1988" max="2026" step="1" value="2019" aria-describedby="ch-yearlabel">
+    <span class="ch-yearlabel" id="ch-yearlabel">2019</span>
+    <button type="button" class="btn ch-play" id="ch-play" aria-pressed="false">Play</button>
+  </div>
+  <div class="err" id="ch-err"></div>
+  <div class="ch-grid">
+    <article class="chamber-card" id="ch-card-uk">
+      <!-- source: FINDINGS l.89 (rises clearly and robustly only in the UK Commons, about +0.11 SD per decade since 1988); F7 table l.515 (Commons 192, 100 %) -->
+      <div class="stamp" aria-hidden="true">ROBUST RISE</div>
+      <h3 class="ch-name"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="30"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></g></svg>UK Commons</h3>
+      <div class="ch-svg" id="ch-svg-uk"></div>
+      <p class="ch-num" id="ch-num-uk" aria-live="polite"></p>
+      <p class="ch-meta" id="ch-meta-uk"></p>
+      <p class="ch-reason"><span class="sr-only">Verdict: ROBUST RISE. </span>+0.11 SD per decade since 1988; above 0 in all 192 analysis variants.</p>
+    </article>
+    <article class="chamber-card" id="ch-card-an">
+      <!-- source: FINDINGS l.89-90 (small and fragile) and l.101-102 (flat from 2007 to 2021, then a step up into the new legislature of June 2022) -->
+      <div class="stamp" aria-hidden="true">SMALL AND FRAGILE</div>
+      <h3 class="ch-name"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#002654"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE1126"/></svg>Assemblée nationale</h3>
+      <div class="ch-svg" id="ch-svg-an"></div>
+      <p class="ch-num" id="ch-num-an" aria-live="polite"></p>
+      <p class="ch-meta" id="ch-meta-an"></p>
+      <p class="ch-reason"><span class="sr-only">Verdict: SMALL AND FRAGILE. </span>Flat from 2007 to 2021, then a step with the June 2022 legislature.</p>
+    </article>
+    <article class="chamber-card" id="ch-card-se">
+      <!-- source: FINDINGS l.89-90 (small and fragile) and l.100 (it lies before 2007) -->
+      <div class="stamp" aria-hidden="true">SMALL AND FRAGILE</div>
+      <h3 class="ch-name"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#002654"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE1126"/></svg>Sénat</h3>
+      <div class="ch-svg" id="ch-svg-se"></div>
+      <p class="ch-num" id="ch-num-se" aria-live="polite"></p>
+      <p class="ch-meta" id="ch-meta-se"></p>
+      <p class="ch-reason"><span class="sr-only">Verdict: SMALL AND FRAGILE. </span>No controlled rise 2007-2019; the rise lies before 2007.</p>
+    </article>
+    <article class="chamber-card" id="ch-card-us">
+      <!-- source: FINDINGS l.89-90 (small and fragile) and l.97-99 (so it comes from who speaks and from longer speeches) -->
+      <div class="stamp" aria-hidden="true">SMALL AND FRAGILE</div>
+      <h3 class="ch-name"><svg class="flag" viewBox="0 0 38 20" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><rect y="0.000" width="38" height="1.538" fill="#B22234"/><rect y="3.077" width="38" height="1.538" fill="#B22234"/><rect y="6.154" width="38" height="1.538" fill="#B22234"/><rect y="9.231" width="38" height="1.538" fill="#B22234"/><rect y="12.308" width="38" height="1.538" fill="#B22234"/><rect y="15.385" width="38" height="1.538" fill="#B22234"/><rect y="18.462" width="38" height="1.538" fill="#B22234"/><rect width="15.2" height="10.77" fill="#3C3B6E"/></svg>US Congress</h3>
+      <div class="ch-svg" id="ch-svg-us"></div>
+      <p class="ch-num" id="ch-num-us" aria-live="polite"></p>
+      <p class="ch-meta" id="ch-meta-us"></p>
+      <p class="ch-reason"><span class="sr-only">Verdict: SMALL AND FRAGILE. </span>The rise comes from who speaks and from longer speeches.</p>
+    </article>
+    <article class="chamber-card" id="ch-card-it">
+      <!-- source: FINDINGS l.219-220 and l.686-689 (not interpretable as a trend; 2013 and 2018 format changes move the slopes a lot); paper limit 2 (Italian is scored through a translation) -->
+      <div class="stamp" aria-hidden="true">NOT INTERPRETABLE</div>
+      <h3 class="ch-name"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>Italy (Camera)</h3>
+      <div class="ch-svg" id="ch-svg-it"></div>
+      <p class="ch-num" id="ch-num-it" aria-live="polite"></p>
+      <p class="ch-meta" id="ch-meta-it"></p>
+      <p class="ch-reason"><span class="sr-only">Verdict: NOT INTERPRETABLE. </span>Format changes (2013, 2018) move its slope a lot.</p>
+    </article>
+  </div>
+  <p class="note">By construction about 25 of 100 seats are lit in each parliament's base years (<span class="nowrap">UK Commons 1988-1992</span>, <span class="nowrap">US Congress 1994-1998</span>, <span class="nowrap">Sénat 1996-2000</span>, <span class="nowrap">Italy 2006-2010</span>, <span class="nowrap">Assemblée 2007-2011</span>), so compare each chamber with its own past, not with the others. Seats illustrate a share, not individual speeches. Score: T0 lexicon arousal on substantive speeches (at least 20 words, not a procedural formula); the stamps summarise the controlled trends in Key findings. Italy's 2013 and 2018 transcript-format changes move its slope: not interpretable as a trend. We have no human labels: this shows how the lexicon score moves. <span data-status="chamber"></span></p>
+</section>
 
 <section id="findings">
   <h2>Key findings</h2>
@@ -244,12 +343,12 @@ a{color:var(--accent)}
   <h2>Read more</h2>
   <a class="btn" href="group38_paper.pdf">Scientific paper (PDF, 2 pages)</a>
   <a class="btn" href="group38_whitebook.pdf">White Book (PDF, 1 page)</a>
-  <p id="video" style="font:14px system-ui,sans-serif;color:var(--muted)">Video: <span class="tbd">⟦TBD: video link⟧</span></p>
+  <p id="video" style="font:14px system-ui,sans-serif;color:var(--muted)">Video: to be added.</p>
 </section>
 </main>
 
 <footer><div class="wrap">
-  <p>Built for the Hi! PARIS Hi!ckathon #7, "AI &amp; Democracy: from parliamentary speeches to democratic insights". Hi!ckathon #7 GitHub repository: <span class="tbd">⟦TBD: Hi!ckathon #7 GitHub repository link⟧</span>. Our code: <span class="tbd">⟦TBD: code repository link⟧</span>.</p>
+  <p>Built for the Hi! PARIS Hi!ckathon #7, "AI &amp; Democracy: from parliamentary speeches to democratic insights". Hi!ckathon #7 GitHub repository: <a href="https://github.com/hi-paris/Hickathon">github.com/hi-paris/Hickathon</a>. Our code: <a href="https://github.com/ahzamafaq/hickathon7-group38-emotion">github.com/ahzamafaq/hickathon7-group38-emotion</a>.</p>
   <p>Group 38. Data: speeches from the Assemblée nationale, Sénat, UK House of Commons, US Congress and an Italian comparison set, provided by the organisers. Charts show aggregates only, never raw text.</p>
 </div></footer>
 

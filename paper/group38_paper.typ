@@ -200,4 +200,4 @@ CCC, _Biometrics_; Warriner et al. 2013, _Behav. Res. Methods_; Hutto & Gilbert
 2014, VADER, _ICWSM_; Gelbach 2016, _J. Labor Econ._; Kitagawa 1955, _JASA_; Simonsohn, Simmons & Nelson 2020, _Nat.
 Hum. Behav._; Lorenzo-Seva & ten Berge 2006, _Methodology_; Kobak et al. 2025, _Sci. Adv._; Mohammad 2018, NRC VAD, _ACL_; Cochrane et al. 2022, _Pol. Comm._;
 Algan, Renault & Subtil 2025, _La Fièvre parlementaire_, CEPREMAP/OBE note 2025-01. Code:
-#tbd[code link].]
+#link("https://github.com/ahzamafaq/hickathon7-group38-emotion")[github.com/ahzamafaq/hickathon7-group38-emotion].]

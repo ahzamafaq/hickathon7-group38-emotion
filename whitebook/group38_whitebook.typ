@@ -47,7 +47,7 @@ and without running any pre-trained AI model, then test whether the rise is stil
   Emotional intensity shows no jump after ChatGPT's release; a US dip in positive tone in 2023 matches the start of a
   new Congress.
 
-#align(center, image("fig_wb_group38.svg", width: 90%))
+#align(center, image("fig_wb_group38.svg", width: 84%))
 #v(-0.35em)
 #align(center, text(7.8pt)[Arousal trend per parliament, raw and after controls, in SD of the parliament's own speeches
   (speeches of 20+ words, full data). "Analyses" = the specification curve with our two Task 2 scores. The Assemblée's
@@ -72,7 +72,7 @@ robustness badge of her parliament. She quotes the controlled number and its unc
   interval, and a specification curve that shows which analysis choices matter.
 - Institutions (parliament services, civic-tech bodies): monitor the tone of debate by theme, and track "LLM-style
   language" in transcripts as a transparency indicator.
-- Citizens: compare their own parliament with others on the open website, #tbd[site link].
+- Citizens: compare their parliament with others on our website, #link("https://ahzamafaq.github.io/hickathon7-group38-emotion/")[ahzamafaq.github.io/hickathon7-group38-emotion].
 
 == Key takeaway
 *Emotional intensity rises clearly only in the UK Commons; elsewhere the rise is small and fragile, and topics explain

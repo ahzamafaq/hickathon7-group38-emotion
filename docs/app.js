@@ -24,7 +24,7 @@
     specsum: 'data/F7_spec_curve_summary.json', spec: 'data/F7_spec_curve_web.json', gaps: 'data/F4_full_theme_gaps.json',
     react: 'data/F3_full_reaction_quintiles.json', llm: 'data/F8_llm_style_marker_share.json',
     explorer: 'data/F4_full_theme_year_parliament.json', tslopes: 'data/F4_full_theme_slopes.json',
-    asm: 'data/F9_full_assemblee_years.json'
+    asm: 'data/F9_full_assemblee_years.json', chamber: 'data/F1b_share_emotional.json'
   };
   var OUT_LABEL = { A: 'arousal', V: 'valence' };
 
@@ -268,9 +268,71 @@
     }).filter(function (x) { return x; });
   }
 
+
+  /* ---------- The chamber: 100 seats per parliament, lit = share of high-intensity speeches that year ---------- */
+  // F1b_share_emotional: share of substantive speeches above the parliament's own base-period 75th percentile.
+  // T0 arousal is the row that gives the UK numbers quoted in FINDINGS (25.9 % in 1988, 38.5 % in 2019).
+  var CH_SCORE = 'T0 arousal';
+  var CH_ORDER = ['uk_commons', 'assemblee', 'senat', 'us_congress', 'italy'];
+  var CH_ID = { uk_commons: 'uk', assemblee: 'an', senat: 'se', us_congress: 'us', italy: 'it' };
+  var CH_KIND = { uk_commons: 'benches', assemblee: 'hemi', senat: 'hemi', us_congress: 'house', italy: 'hemi' };
+  var CH_NAME = { uk_commons: 'UK Commons', assemblee: 'Assemblée nationale', senat: 'Sénat', us_congress: 'US Congress', italy: 'Italy (Camera)' };
+  function chamberRow(rows, src, year) {
+    return rows.filter(function (r) { return r.source === src && r.score === CH_SCORE && r.year === year; })[0] || null;
+  }
+  function chamberSeats(rows, src, year) {
+    var r = chamberRow(rows, src, year);
+    return r ? { lit: Math.round(100 * r.share), share: r.share, lo: r.lo, hi: r.hi, n: r.n, base: r.base_years } : null;
+  }
+  function chamberYears(rows) {
+    var ys = rows.filter(function (r) { return r.score === CH_SCORE; }).map(function (r) { return r.year; });
+    var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys), out = [];
+    for (var y = lo; y <= hi; y++) out.push(y);
+    return out;
+  }
+  function chamberSpan(rows, src) {
+    var ys = rows.filter(function (r) { return r.source === src && r.score === CH_SCORE; }).map(function (r) { return r.year; });
+    return [Math.min.apply(null, ys), Math.max.apply(null, ys)];
+  }
+  // Seat positions in a 240 x 140 box, in the order they light up. Hemicycles: 5 rows (12+16+20+24+28 = 100),
+  // radial aisles (4 for the French and Italian chambers, 1 central aisle for the US House), filled left to right.
+  // Commons: two facing blocks of benches (5 rows x 10 seats each side), filled from the Speaker's end.
+  function seatLayout(kind) {
+    var seats = [];
+    if (kind === 'benches') {
+      for (var k = 0; k < 10; k++) for (var row = 0; row < 5; row++) {
+        var x = 52 + k * 18.6;
+        seats.push({ x: x, y: 86 + row * 11, k: k, row: row, side: 0 });   // government benches (below the floor)
+        seats.push({ x: x, y: 54 - row * 11, k: k, row: row, side: 1 });   // opposition benches (above the floor)
+      }
+      seats.sort(function (a, b) { return a.k - b.k || a.row - b.row || a.side - b.side; });
+      return seats.map(function (s) { return { x: +s.x.toFixed(2), y: s.y }; });
+    }
+    var radii = [46, 62, 78, 94, 110], counts = [12, 16, 20, 24, 28], cx = 120, cy = 126;
+    var gaps = kind === 'house' ? 1 : 4, g = kind === 'house' ? 0.11 : 0.07, eff = Math.PI - gaps * g, wedge = eff / (gaps + 1);
+    radii.forEach(function (rad, i) {
+      for (var j = 0; j < counts[i]; j++) {
+        var t = (j + 0.5) / counts[i] * eff, w = Math.min(gaps, Math.floor(t / wedge)), ang = Math.PI - (t + w * g);
+        seats.push({ x: +(cx + rad * Math.cos(ang)).toFixed(2), y: +(cy - rad * Math.sin(ang)).toFixed(2), ang: ang, rad: rad });
+      }
+    });
+    seats.sort(function (a, b) { return b.ang - a.ang || a.rad - b.rad; });
+    return seats.map(function (s) { return { x: s.x, y: s.y }; });
+  }
+  function chamberSVG(kind) {
+    var deco = kind === 'benches'
+      ? [0, 1, 2, 3, 4].map(function (r) { return '<rect class="bench" x="42" y="' + (81 + r * 11) + '" width="186" height="10"/><rect class="bench" x="42" y="' + (49 - r * 11) + '" width="186" height="10"/>'; }).join('') +
+        '<rect class="dais" x="8" y="62" width="14" height="16"/><rect class="table" x="90" y="65" width="100" height="10"/>'
+      : (kind === 'house' ? '<rect class="dais" x="96" y="128" width="48" height="9"/>' : '<rect class="dais" x="104" y="128" width="32" height="8"/>');
+    var seats = seatLayout(kind).map(function (s, i) { return '<circle class="seat" data-i="' + (i + 1) + '" cx="' + s.x + '" cy="' + s.y + '" r="4.4"/>'; }).join('');
+    return '<svg viewBox="0 0 240 140" role="img" focusable="false">' + deco + seats + '</svg>';
+  }
+
   var API = { PARL: PARL, NAME: NAME, STYLE: STYLE, FILES: FILES, buildYear: buildYear, buildAsm: buildAsm, buildGel: buildGel,
     buildSpec: buildSpec, specShares: specShares, buildGaps: buildGaps, buildReact: buildReact, buildLLM: buildLLM, exThemes: exThemes,
-    exYears: exYears, buildExLine: buildExLine, buildExHeat: buildExHeat, buildExBar: buildExBar, themeSlopes: themeSlopes };
+    exYears: exYears, buildExLine: buildExLine, buildExHeat: buildExHeat, buildExBar: buildExBar, themeSlopes: themeSlopes,
+    CH_SCORE: CH_SCORE, CH_ORDER: CH_ORDER, CH_ID: CH_ID, CH_KIND: CH_KIND, chamberRow: chamberRow, chamberSeats: chamberSeats,
+    chamberYears: chamberYears, chamberSpan: chamberSpan, seatLayout: seatLayout, chamberSVG: chamberSVG };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.HK38 = API;
 
@@ -304,6 +366,49 @@
   }
   function on(ids, fn) { ids.forEach(function (i) { var e = el(i); e.addEventListener(e.type === 'range' ? 'input' : 'change', fn); }); }
   function guard(errId, fn) { return function () { try { fn(); } catch (e) { fail(errId, 'Chart error: ' + e.message); if (root.console) console.error(e); } }; }
+
+
+  /* ---------- The chamber (plain SVG, no chart library) ---------- */
+  load('chamber').then(function (d) {
+    status('chamber', d);
+    var rows = d.rows, years = chamberYears(rows), slider = el('ch-year'), btn = el('ch-play'), timer = null;
+    CH_ORDER.forEach(function (p) { el('ch-svg-' + CH_ID[p]).innerHTML = chamberSVG(CH_KIND[p]); });
+    slider.min = years[0]; slider.max = years[years.length - 1]; slider.step = 1;
+    var pc = function (x) { return (100 * x).toFixed(1); };
+    var show = function () {
+      var year = +slider.value;
+      el('ch-yearlabel').textContent = year;
+      CH_ORDER.forEach(function (p) {
+        var id = CH_ID[p], c = chamberSeats(rows, p, year), box = el('ch-svg-' + id), svg = box.querySelector('svg');
+        var seats = svg.querySelectorAll('.seat');
+        for (var i = 0; i < seats.length; i++) seats[i].classList.toggle('on', !!c && i < c.lit);
+        box.classList.toggle('nodata', !c);
+        if (c) {
+          el('ch-num-' + id).innerHTML = '<b>' + c.lit + '</b> of 100 speeches high-intensity in ' + year;
+          el('ch-meta-' + id).innerHTML = 'share ' + pc(c.share) + ' % [' + pc(c.lo) + ', ' + pc(c.hi) + '], <span class="nowrap">n = ' + c.n.toLocaleString('en') + ';</span> <span class="nowrap">base years ' + c.base + '</span>';
+          svg.setAttribute('aria-label', CH_NAME[p] + ', ' + year + ': ' + c.lit + ' of 100 speeches high-intensity (share ' + pc(c.share) + ' %)');
+        } else {
+          var sp = chamberSpan(rows, p);
+          el('ch-num-' + id).textContent = 'No data for ' + year;
+          el('ch-meta-' + id).textContent = 'data cover ' + sp[0] + ' to ' + sp[1];
+          svg.setAttribute('aria-label', CH_NAME[p] + ', ' + year + ': no data');
+        }
+      });
+    };
+    var stop = function () { if (timer) { clearInterval(timer); timer = null; } btn.textContent = 'Play ' + years[0] + ' to ' + years[years.length - 1]; btn.setAttribute('aria-pressed', 'false'); };
+    btn.addEventListener('click', function () {
+      if (timer) { stop(); return; }
+      if (+slider.value >= years[years.length - 1]) slider.value = years[0];
+      btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'true');
+      show();
+      timer = setInterval(function () {
+        if (+slider.value >= years[years.length - 1]) { stop(); return; }
+        slider.value = +slider.value + 1; show();
+      }, 600);
+    });
+    slider.addEventListener('input', function () { stop(); show(); });
+    slider.value = 2019; stop(); show();
+  }).catch(function (e) { fail('ch-err', 'Could not load the data: ' + e.message + '.'); });
 
   if (typeof Plotly === 'undefined') {
     ['f1-err', 'f9-err', 'f2-err', 'f3-err', 'f4-err', 'f5-err', 'f6-err', 'ex-err'].forEach(function (i) { fail(i, 'The chart library could not be loaded (it needs internet). Reload the page.'); });

@@ -23,7 +23,7 @@ Our project for the Hi! PARIS Hi!ckathon #7, **AI & Democracy: from parliamentar
   0.000 SD per decade), while the smaller rises in the Sénat, Congress and the Assemblée vanish (slopes -0.009 to
   +0.070, every CI includes 0): only the UK rise is robust to the choice of score.
 
-Website: TBD: website link. Official Hi!ckathon #7 repository: TBD: official Hi!ckathon #7 repository link.
+Website: https://ahzamafaq.github.io/hickathon7-group38-emotion/. This project was made for the Hi! PARIS Hi!ckathon #7; official Hi!ckathon repository: https://github.com/hi-paris/Hickathon.
 
 The provided English lexicon features are the NRC VAD Lexicon v2.1, rescaled to 0-1: Saif M. Mohammad (2025), "NRC
 VAD Lexicon v2: Norms for Valence, Arousal, and Dominance for over 55k English Terms", arXiv:2503.23547. The lexicon
