@@ -3,25 +3,19 @@
 Our project for the Hi! PARIS Hi!ckathon #7, **AI & Democracy: from parliamentary speeches to democratic insights**
 (ENSTA, 27-30 November 2026), group 38. Team: Ahzam Afaq, Georgi Atanasov, Charlélie Carer, Safaa Nidabdellah, Nurhan Adnan Sarper.
 
-- Task 1: a valence and arousal score for every parliamentary speech, with no labels and no pre-trained model. The
-  organisers grade it with Lin's concordance correlation (CCC), which rewards the right level and spread as well as
-  a close correlation. Without labels, we treated each leaderboard upload as one measurement: first of the hidden
-  target's mean and spread, then of the correlation with the target of each family of provided features, and later of
-  each score of our own (text students trained from scratch on our own score, hand-written cue lists), every one made
-  independent of what was already measured. Each kept piece is weighted by its measured correlation. Our final model
-  (upload F4) reaches a CCC of 0.60 for valence and 0.70 for arousal on the interim leaderboard (predicted 0.597 and
-  0.692 before the upload; F3 had 0.57 and 0.68), against many teams' early 0.27 and 0.13 (likely the plain lexicon mean),
-  with 17 scored uploads per target before the final one. The weights are tuned on the interim leaderboard, and the final ranking uses another subset of the test
-  rows, so part of the gain may not carry over. The provided `glove_mean_*` columns are mean GloVe vectors computed by
-  the organisers; we use them as given and run no pre-trained model ourselves. One more shape we had measured, a score
-  from external word lists, is left out because the licence of those lexicons does not allow us to redistribute them.
-- Task 2: has emotion in parliamentary speech risen? Our answer: emotional intensity in parliamentary speech rises
-  clearly and robustly only in the UK Commons (about +0.11 SD per decade since 1988); in the US Congress, the French
-  Sénat and the Assemblée nationale the rise is small and fragile, and changes in topic mix explain almost none of it
-  anywhere. With our final Task 1 model F4 as the score instead of the lexicon scores, the Commons rise stays (+0.10
-  SD per decade, CI above 0 in every specification) and topic mix explains almost none of it (between -0.005 and
-  0.000 SD per decade), while the smaller rises in the Sénat, Congress and the Assemblée vanish (slopes -0.009 to
-  +0.070, every CI includes 0): only the UK rise is robust to the choice of score.
+- Task 1: a valence and arousal score for every speech, with no labels and no pre-trained model run by us (the
+  provided `glove_mean_*` columns are GloVe vectors computed by the organisers, used as given). The metric is Lin's
+  concordance correlation (CCC). We treated each leaderboard upload as one measurement: first of the hidden target's
+  mean and spread, then of the correlation of each family of provided features and of each score of our own, each
+  made independent of what was already measured. Each piece is weighted by its measured correlation. Our final model
+  (upload F4) reaches 0.60 for valence and 0.70 for arousal on the interim leaderboard (predicted 0.597 and 0.692),
+  with 17 scored uploads per target before the final one. Its weights are tuned on the interim leaderboard, and the
+  final ranking uses another subset of the test rows. A score from external word lists is left out because their
+  licence does not allow redistribution.
+- Task 2: has emotion in parliamentary speech risen? Emotional intensity rises clearly only in the UK Commons (about
+  +0.11 SD per decade since 1988). In the US Congress, the Sénat and the Assemblée nationale the rise is small and
+  fragile, and topic mix explains almost none of it. With F4 as the score the Commons rise stays (+0.10 SD per decade)
+  and the smaller rises vanish (see "Robustness" below).
 
 Website: https://ahzamafaq.github.io/hickathon7-group38-emotion/. This project was made for the Hi! PARIS Hi!ckathon #7; official Hi!ckathon repository: https://github.com/hi-paris/Hickathon.
 
@@ -36,9 +30,7 @@ notebooks/   Task 1 notebook (hickathon7_group38.ipynb), its saved parameters (p
 paper/       2-page scientific paper: Typst source, PDF, figure script and figure
 whitebook/   1-page White Book: Typst source, PDF, figure script and figure
 docs/        the website (static page: index.html, app.js, data/, the two PDFs, a Node test)
-src/         scoring code: data cache, T0, T1, the recovered-lexicon methods T4a / T4c (all used by Task 2), an
-             earlier text student that the final model does not use (methods_t6.py),
-             and the code of the final Task 1 model F (final_model.py, the score functions of our own scores in
+src/         scoring code: data cache, T0, T1, the recovered-lexicon methods T4a / T4c (all used by Task 2) and the code of the final Task 1 model F (final_model.py, the score functions of our own scores in
              valence_ext.py, arousal_next.py and push2_ext.py, and the build steps listed below)
 analysis/    Task 2 analysis: theme tags, analysis frames, trend models, figure scripts, and the robustness checks
              with the Task 1 model as the score (f10_*.py with F3, f11_*.py with the final F4); push2/ holds the
@@ -71,9 +63,8 @@ Environment variables (all optional):
 ## Task 1: the notebook
 
 `notebooks/hickathon7_group38.ipynb` runs top to bottom in about 15 seconds with `FULL_RUN = False` (the default):
-it scores the organisers' 10,000-row sample with the saved parameters in `notebooks/params/` (135 MB, most of it the
-text students of F4), and section 8 (Evaluation) re-runs preprocessing and inference on those 10,000 rows. The final
-method is F, the feature-weighted model of our upload F4 (section 5.3). The saved outputs in the notebook come from a
+it scores the organisers' 10,000-row sample with the saved parameters in `notebooks/params/` (135 MB), and section 8
+(Evaluation) re-runs preprocessing and inference on those rows. The final method is F, our upload F4 (section 5.3). The saved outputs in the notebook come from a
 `FULL_RUN = True` run on the full data; its file for the test rows matches our F4 upload to 1e-6.
 
 Live check, in a Python >= 3.11 environment:
@@ -102,32 +93,30 @@ shapes and a language indicator. Its coefficients come from leaderboard measurem
 they cannot be re-fitted from the data alone. The scripts that built them are in `src/` and read and write in
 `$HK_OUT`. In the order we ran them (after the Task 2 steps below, which build the caches and the T4c scores):
 
-1. `src/methods_t6.py`: an earlier text student, screened as a candidate family and not used by F (10.5 min, 9.9 GB).
-2. `src/feature_families.py`: one direction per family of provided columns, z-scored per language and made
+1. `src/feature_families.py`: one direction per family of provided columns, z-scored per language and made
    independent of the known shapes (raw lexicon mean, T4c, PL) and of each other (Gram-Schmidt), with the recipe
    that rebuilds it from the raw columns.
-3. `src/probe_write.py`: one probe upload per group of families (P1 to P4), at a fixed mean and sd, so that its
+2. `src/probe_write.py`: one probe upload per group of families (P1 to P4), at a fixed mean and sd, so that its
    score measures the group's correlation with the target.
-4. `src/probe_solve.py`: from the leaderboard scores, the target's mean and sd and each group's correlation (the
+3. `src/probe_solve.py`: from the leaderboard scores, the target's mean and sd and each group's correlation (the
    weights); `--write` writes the final file and its recipe, `--drop LX` keeps the word-list shape out of the model,
    and `--subs` uses rebuilds without that shape for the groups uploaded before we dropped it. `--selftest` checks
    the solver on a synthetic target.
-5. `src/final_model.py --export`: collapses the solver's file into fixed coefficients on the atoms and writes the
+4. `src/final_model.py --export`: collapses the solver's file into fixed coefficients on the atoms and writes the
    folder that the notebook reads as `notebooks/params/final_features/`; `--check` compares it with the final file
    on the raw test CSV.
-6. `src/valence_ship.py` and `src/arousal_next.py` (after F2): the six scores of our own, in the same atom format.
+5. `src/valence_ship.py` and `src/arousal_next.py` (after F2): the six scores of our own, in the same atom format.
    Their score functions are in `src/valence_ext.py` and `src/arousal_next.py`, which `final_model.py` imports.
-7. `src/pair_write.py`: the bundle upload B1 (the three valence scores and the three arousal scores together) and
-   the split upload S1 (one of each); steps 4 and 5 again then give F3.
-8. The second round (`analysis/push2/`, see its README): new scores of our own (sitting mood, text students trained
+6. `src/pair_write.py`: the bundle upload B1 (the three valence scores and the three arousal scores together) and
+   the split upload S1 (one of each); steps 3 and 4 again then give F3.
+7. The second round (`analysis/push2/`, see its README): new scores of our own (sitting mood, text students trained
    from scratch on our F3 score, hand-written cue lists such as procedural boilerplate read as neutral), each made
    independent of everything measured, with their score functions in `src/push2_ext.py`. `src/probe_write.py --prefix M`
    wrote the measurement uploads M1, M2, M4 and M8 (M8 a bundle of three valence and three arousal scores: `--v
-   bundle:<recipe1>,<recipe2>,<recipe3>`); steps 4 and 5 again then give F4.
+   bundle:<recipe1>,<recipe2>,<recipe3>`); steps 3 and 4 again then give F4.
 
-`src/joint_plan.py` and `src/ccc_plan.py` hold the earlier steps: the target's level and spread from the first
-scores, and the constants of an early calibrated blend (C5, not part of the final notebook). What these scripts need and this repository
-does not contain:
+`src/joint_plan.py` and `src/ccc_plan.py` solve the target's level and spread from the first scores. What these
+scripts need and this repository does not contain:
 
 - our upload files (`$HK_OUT/submissions/`) and the leaderboard's scores of them (`$HK_OUT/features/probe_scores.json`
   and `composite_scores.json`). The scores are listed in the notebook, section 5.3; the upload files are predictions
@@ -175,7 +164,7 @@ and White Book figures from those tables. `node docs/test_site.js` checks the we
 
 `figures/F11_f4_robustness.png` and the `figures/data/F11_f4_*.json` tables rerun the Task 2 analyses with our final
 Task 1 model F4 (upload F4) next to the lexicon scores T0 and T1 and to F3, on the same substantive speeches, with the
-same models and year-clustered 95 % CIs. F4 is a different score, not a near-copy: its arousal correlates 0.36 to 0.62
+same models and year-clustered 95 % CIs. F4 is a different score: its arousal correlates 0.36 to 0.62
 with T0 (T1 against T0: 0.98 to 1.00). Arousal slopes in SD per decade, with length, topic, coverage and format-era
 controls:
 
@@ -195,7 +184,7 @@ controls:
 - F4 arousal uses the French "!" convention (correlation 0.53 in the Assemblée and 0.62 in the Sénat with the share of
   "!" sentences). Without its "!" channels the Sénat slope is +0.042 [+0.015, +0.068], close to T0. Without every "!"
   and cue channel, F4 gives Sénat +0.053 but Congress only +0.022, because the text students and cue lists it keeps do
-  not rise in Congress either. So outside the UK the rise depends on the score, one more reason to call it fragile.
+  not rise in Congress either. So outside the UK the rise depends on the score.
 - The sitting mood inside F4 is a mean over train speeches of the same sitting, so for a train row it includes the row
   itself; its weight in F4 is below 5e-4, too small to move a trend.
 - F4 was tuned on the interim leaderboard and is not defined for Italy, which is left out of this check.
